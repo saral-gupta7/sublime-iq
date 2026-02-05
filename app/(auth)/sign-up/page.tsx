@@ -1,16 +1,19 @@
 "use client";
 
-import { registerSchema } from "@/lib/schema";
+import { useState } from "react";
+import { SubmitHandler, useForm } from "react-hook-form";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { Eye, EyeOff } from "lucide-react";
 import { motion } from "motion/react";
-import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { SubmitHandler, useForm } from "react-hook-form";
 import z from "zod";
+
+import { registerSchema } from "@/lib/schema";
 
 type registerForm = z.infer<typeof registerSchema>;
 
@@ -62,9 +65,9 @@ const SignUp = () => {
 
   return (
     <section className="h-screen w-screen overflow-hidden text-white">
-      <div className="w-full h-full grid md:grid-cols-2 grid-cols-1">
+      <div className="grid h-full w-full grid-cols-1 md:grid-cols-2">
         {/* Left Side */}
-        <div className="relative hidden md:flex-center">
+        <div className="md:flex-center relative hidden">
           <Image
             src={"/images/auth-image.jpg"}
             alt="auth-image"
@@ -74,7 +77,7 @@ const SignUp = () => {
         </div>
 
         {/* Right Side */}
-        <div className="relative flex justify-center items-center flex-col gap-5">
+        <div className="relative flex flex-col items-center justify-center gap-5">
           <div
             className="absolute inset-0 z-0"
             style={{
@@ -83,7 +86,7 @@ const SignUp = () => {
           ></div>
 
           <motion.div
-            className="p-8 flex flex-col gap-8 z-10 backdrop-blur-xl"
+            className="z-10 flex flex-col gap-8 p-8 backdrop-blur-xl"
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
@@ -108,7 +111,7 @@ const SignUp = () => {
                     id="firstName"
                     type="text"
                     placeholder="Enter First Name"
-                    className="w-37.5 px-4 py-3 rounded-md text-white bg-white/5 placeholder:text-sm text-sm"
+                    className="w-37.5 rounded-md bg-white/5 px-4 py-3 text-sm text-white placeholder:text-sm"
                     {...register("firstName", {
                       onChange: () => {
                         clearErrors();
@@ -117,11 +120,11 @@ const SignUp = () => {
                     })}
                   />
 
-                  <div className="w-40 flex flex-wrap">
+                  <div className="flex w-40 flex-wrap">
                     {errors.firstName && (
                       <p
                         id="username-error"
-                        className="text-xs text-red-300 mt-1"
+                        className="mt-1 text-xs text-red-300"
                       >
                         {errors.firstName.message as string}
                       </p>
@@ -137,7 +140,7 @@ const SignUp = () => {
                     id="lastName"
                     type="text"
                     placeholder="Enter Last Name"
-                    className="w-37.5 px-4 py-3 rounded-md text-white bg-white/5 placeholder:text-sm text-sm"
+                    className="w-37.5 rounded-md bg-white/5 px-4 py-3 text-sm text-white placeholder:text-sm"
                     {...register("lastName", {
                       onChange: () => {
                         clearErrors();
@@ -146,11 +149,11 @@ const SignUp = () => {
                     })}
                   />
 
-                  <div className="w-40 flex flex-wrap">
+                  <div className="flex w-40 flex-wrap">
                     {errors.lastName && (
                       <p
                         id="username-error"
-                        className="text-xs text-red-300 mt-1"
+                        className="mt-1 text-xs text-red-300"
                       >
                         {errors.lastName.message as string}
                       </p>
@@ -166,7 +169,7 @@ const SignUp = () => {
                 id="username"
                 type="text"
                 placeholder="Enter username"
-                className="w-80 px-4 py-3 rounded-md text-white bg-white/5 placeholder:text-sm text-sm"
+                className="w-80 rounded-md bg-white/5 px-4 py-3 text-sm text-white placeholder:text-sm"
                 {...register("username", {
                   onChange: () => {
                     clearErrors();
@@ -175,7 +178,7 @@ const SignUp = () => {
                 })}
               />
               {errors.username && (
-                <p id="username-error" className="text-xs text-red-300 mt-1">
+                <p id="username-error" className="mt-1 text-xs text-red-300">
                   {errors.username.message as string}
                 </p>
               )}
@@ -188,7 +191,7 @@ const SignUp = () => {
                   id="password"
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter password"
-                  className="w-80 px-4 py-3 rounded-md text-white bg-white/5 placeholder:text-sm text-sm"
+                  className="w-80 rounded-md bg-white/5 px-4 py-3 text-sm text-white placeholder:text-sm"
                   {...register("password", {
                     onChange: () => {
                       clearErrors();
@@ -198,7 +201,7 @@ const SignUp = () => {
                 />
 
                 <div
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 cursor-pointer"
+                  className="absolute top-1/2 right-4 -translate-y-1/2 transform cursor-pointer"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -206,24 +209,24 @@ const SignUp = () => {
               </div>
 
               {errors.password && (
-                <p id="username-error" className="text-xs text-red-300 mt-1">
+                <p id="username-error" className="mt-1 text-xs text-red-300">
                   {errors.password.message as string}
                 </p>
               )}
               {errors.root && (
-                <p className="text-xs text-red-300 mt-2">
+                <p className="mt-2 text-xs text-red-300">
                   {errors.root.message as string}
                 </p>
               )}
               <button
                 type="submit"
-                className="bg-[#eee] text-black px-4 py-2 rounded-full mt-6"
+                className="mt-6 rounded-full bg-[#eee] px-4 py-2 text-black"
                 disabled={isSubmitting}
               >
                 Sign Up
               </button>
 
-              <p className="text-white/70 flex gap-2 text-sm">
+              <p className="flex gap-2 text-sm text-white/70">
                 <span>Already have an account?</span>
                 <Link href={"/sign-in"} className="underline">
                   Sign In
@@ -233,7 +236,7 @@ const SignUp = () => {
 
             {/* Status Message */}
             {statusMessage && (
-              <p className="text-sm text-white/70 px-4 py-2">{statusMessage}</p>
+              <p className="px-4 py-2 text-sm text-white/70">{statusMessage}</p>
             )}
           </motion.div>
         </div>

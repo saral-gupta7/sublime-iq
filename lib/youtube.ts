@@ -9,7 +9,7 @@ const BLOCKED_CHANNELS = [
   "Cocomelon",
   "Kids TV",
   "ChuChu TV",
-  "Little Baby Bum", // common kids channels
+  "Little Baby Bum",
   "Super Simple Songs",
   "Pinkfong",
   "BabyBus",
@@ -21,7 +21,7 @@ const BLOCKED_CHANNELS = [
   "Dave and Ava",
   "Apna College",
   "Vedantu",
-  "Unacademy", // generic or roadmap-heavy channels (optional)
+  "Unacademy",
   "BYJU'S",
   "StudyIQ",
   "Wifistudy",
@@ -44,7 +44,7 @@ export async function fetchYoutubeVideo(query: string) {
         maxResults: 10,
         key: YOUTUBE_API_KEY,
       },
-    }
+    },
   );
 
   const videos = searchRes.data.items;
@@ -53,12 +53,12 @@ export async function fetchYoutubeVideo(query: string) {
     const videoId = video.id.videoId;
     const channelTitle = video.snippet.channelTitle;
 
-    // Step 1: Skip blocked or kids channels
+    // Skip blocked or kids channels
     if (BLOCKED_CHANNELS.some((blocked) => channelTitle.includes(blocked))) {
       continue;
     }
 
-    // Step 2: Fetch video duration
+    // Fetch video duration
     const detailRes = await axios.get(
       "https://www.googleapis.com/youtube/v3/videos",
       {
@@ -67,13 +67,13 @@ export async function fetchYoutubeVideo(query: string) {
           id: videoId,
           key: YOUTUBE_API_KEY,
         },
-      }
+      },
     );
 
     const isoDuration = detailRes.data.items[0]?.contentDetails?.duration;
     const durationSeconds = parseISODuration(isoDuration);
 
-    // Step 3: Only return if duration >= 15 minutes
+    // Only return if duration >= 15 minutes
     if (
       durationSeconds >= MIN_VIDEO_LENGTH &&
       durationSeconds <= MAX_VIDEO_LENGTH
@@ -85,7 +85,7 @@ export async function fetchYoutubeVideo(query: string) {
   return null; // fallback if no valid long-form video found
 }
 
-// Helper: Parse ISO 8601 duration (e.g. PT20M13S) to total seconds
+// Parse ISO 8601 duration (e.g. PT20M13S) to total seconds
 function parseISODuration(duration: string): number {
   const regex = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/;
   const [, hours, minutes, seconds] = duration.match(regex) || [];

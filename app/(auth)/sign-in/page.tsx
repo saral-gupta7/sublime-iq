@@ -1,13 +1,15 @@
 "use client";
 
-import axios from "axios";
-import { Eye, EyeOff } from "lucide-react";
-import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { SubmitHandler, useForm } from "react-hook-form";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
-import { useForm, SubmitHandler } from "react-hook-form";
+
+import axios from "axios";
+import { Eye, EyeOff } from "lucide-react";
+import { motion } from "motion/react";
 
 type loginForm = {
   username: string;
@@ -16,6 +18,7 @@ type loginForm = {
 
 const SignInPage = () => {
   const router = useRouter();
+
   const {
     register,
     reset,

@@ -83,12 +83,12 @@ const CoursePage = () => {
               />
             )}
             <div className="prose prose-sm md:prose-base prose-invert max-w-none text-justify">
-              <ReactMarkdown
+              <ReactMarkdowssn
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeRaw]}
               >
                 {lessons[selectedIndex].articleContent}
-              </ReactMarkdown>
+              </ReactMarkdowssn>
             </div>
           </div>
         )}

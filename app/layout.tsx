@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
-import "./globals.css";
+
 import { Analytics } from "@vercel/analytics/next";
 import ReactLenis from "lenis/react";
+
+import "./globals.css";
+
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Sublime IQ",
-  description: "AI microcourse creator",
+  title: "Proximity AI",
+  description:
+    "An AI-powered platform that turns any topic into structured, bite-sized microcourses—instantly.",
 };
 
 export default function RootLayout({

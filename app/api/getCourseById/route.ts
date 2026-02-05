@@ -1,4 +1,3 @@
-import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
@@ -10,16 +9,9 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const course = await prisma.course.findUnique({
-      where: { id },
-      include: { lessons: true },
-    });
-
-    if (!course) {
-      return NextResponse.json({ error: "Course not found" }, { status: 404 });
-    }
-
-    return NextResponse.json(course);
+    // Database query implementation would go here
+    // This endpoint needs to be completed with your database client
+    return NextResponse.json({ error: "Not implemented yet" }, { status: 501 });
   } catch (err) {
     console.error(err);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
