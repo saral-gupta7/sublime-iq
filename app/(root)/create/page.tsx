@@ -1,9 +1,13 @@
 "use client";
-import React, { useState, useEffect } from "react";
+
+import { useEffect, useState } from "react";
+
+import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { languages } from "@/constants/constant";
 import { motion } from "motion/react";
+
 import CourseLoader from "@/components/createCourseLoader";
+import { languages } from "@/constants/constant";
 
 const suggestedTopics = [
   "Web Development",
@@ -13,6 +17,18 @@ const suggestedTopics = [
   "Data Analysis",
 ];
 const Hero = () => {
+  const {
+    data: count,
+    error: countError,
+    isLoading: countLoadingState,
+  } = useQuery({
+    queryKey: ["courseCount"],
+    queryFn: async () => {
+      const res = await axios.get("/api/userCourseCount");
+      return res.data;
+    },
+  });
+
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [topic, setTopic] = useState("");
   const [language, setLanguage] = useState("");
@@ -32,21 +48,6 @@ const Hero = () => {
     }, 3000);
 
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const fetchCourseCount = async () => {
-      try {
-        const res = await axios.get("/api/userCourseCount", {
-          withCredentials: true,
-        });
-        setCourseCount(res.data.count);
-      } catch (err) {
-        console.error("Failed to fetch course count", err);
-      }
-    };
-
-    fetchCourseCount();
   }, []);
 
   const handleGenerate = async () => {
@@ -90,9 +91,9 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative h-screen w-full flex items-center justify-center px-4 bg-gradient-to-b from-black to-[#010133] text-white">
+    <section className="relative flex h-screen w-full items-center justify-center bg-gradient-to-b from-black to-[#010133] px-4 text-white">
       <motion.div
-        className="flex flex-col gap-6 w-full max-w-xl z-10"
+        className="z-10 flex w-full max-w-xl flex-col gap-6"
         initial="initial"
         animate="animate"
         variants={{
@@ -100,14 +101,14 @@ const Hero = () => {
           animate: { opacity: 1, transition: { staggerChildren: 0.15 } },
         }}
       >
-        <h1 className="text-2xl sm:text-4xl ">Welcome to Sublime-IQ</h1>
+        <h1 className="text-2xl sm:text-4xl">Welcome to Sublime-IQ</h1>
         {messages.map((msg, idx) => (
           <motion.div
             key={idx}
-            className={`rounded-full px-6 py-3 text-sm w-fit max-w-[80%] ${
+            className={`w-fit max-w-[80%] rounded-full px-6 py-3 text-sm ${
               msg.from === "bot"
-                ? "bg-white/10 self-start"
-                : "bg-white/20 self-end"
+                ? "self-start bg-white/10"
+                : "self-end bg-white/20"
             }`}
             variants={{
               initial: { opacity: 0, y: 20 },
@@ -124,7 +125,7 @@ const Hero = () => {
           <input
             type="text"
             placeholder={suggestedTopics[placeholderIndex]}
-            className="mt-2 px-6 py-3 rounded-full bg-white/10 text-sm outline-none"
+            className="mt-2 rounded-full bg-white/10 px-6 py-3 text-sm outline-none"
             onKeyDown={(e) => {
               if (e.key === "Enter" && e.currentTarget.value.trim()) {
                 const rawInput = e.currentTarget.value.trim();
@@ -159,7 +160,7 @@ const Hero = () => {
 
         {step === 2 && (
           <select
-            className="mt-2 px-6 py-3 rounded-full bg-white/10 text-sm outline-none cursor-pointer appearance-none"
+            className="mt-2 cursor-pointer appearance-none rounded-full bg-white/10 px-6 py-3 text-sm outline-none"
             onChange={(e) => {
               const lang = e.target.value;
               setLanguage(lang);

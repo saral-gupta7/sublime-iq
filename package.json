@@ -16,7 +16,7 @@
     "@hookform/resolvers": "^5.2.1",
     "@tanstack/react-query": "^5.90.20",
     "@vercel/analytics": "^1.5.0",
-    "axios": "^1.10.0",
+    "axios": "^1.13.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.1",

@@ -4,6 +4,8 @@ import { Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ReactLenis from "lenis/react";
 
+import ReactQueryProvider from "@/providers/ReactQueryProvider";
+
 import "./globals.css";
 
 const manrope = Manrope({
@@ -25,10 +27,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${manrope.variable} antialiased`}>
-        <ReactLenis root>
-          {children}
-          <Analytics />
-        </ReactLenis>
+        <ReactQueryProvider>
+          <ReactLenis root>{children}</ReactLenis>
+        </ReactQueryProvider>
+
+        <Analytics />
       </body>
     </html>
   );
