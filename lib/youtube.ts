@@ -1,98 +1,22 @@
 import axios from "axios";
 
-const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY;
-
-const MIN_VIDEO_LENGTH = 5 * 60;
-const MAX_VIDEO_LENGTH = 4 * 60 * 60;
-
-const BLOCKED_CHANNELS = [
-  "Cocomelon",
-  "Kids TV",
-  "ChuChu TV",
-  "Little Baby Bum",
-  "Super Simple Songs",
-  "Pinkfong",
-  "BabyBus",
-  "Mother Goose Club",
-  "Blippi",
-  "Ryan's World",
-  "Peppa Pig",
-  "Little Angel",
-  "Dave and Ava",
-  "Apna College",
-  "Vedantu",
-  "Unacademy",
-  "BYJU'S",
-  "StudyIQ",
-  "Wifistudy",
-  "Adda247",
-  "Khan Academy Kids",
-  "Numberblocks",
-  "Alphablocks",
-  "Masha and The Bear",
-  "T-Series Kids Hut",
-];
-
-export async function fetchYoutubeVideo(query: string) {
-  const searchRes = await axios.get(
-    "https://www.googleapis.com/youtube/v3/search",
-    {
-      params: {
-        part: "snippet",
-        q: query,
-        type: "video",
-        maxResults: 10,
-        key: YOUTUBE_API_KEY,
-      },
-    },
-  );
-
-  const videos = searchRes.data.items;
-
-  for (const video of videos) {
-    const videoId = video.id.videoId;
-    const channelTitle = video.snippet.channelTitle;
-
-    // Skip blocked or kids channels
-    if (BLOCKED_CHANNELS.some((blocked) => channelTitle.includes(blocked))) {
-      continue;
+export async function searchYoutube(searchQuery: string) {
+  try {
+    if (!searchQuery) {
+      return null;
     }
 
-    // Fetch video duration
-    const detailRes = await axios.get(
-      "https://www.googleapis.com/youtube/v3/videos",
-      {
-        params: {
-          part: "contentDetails",
-          id: videoId,
-          key: YOUTUBE_API_KEY,
-        },
-      },
+    const q = encodeURIComponent(searchQuery);
+
+    const { data } = await axios.get(
+      `https://www.googleapis.com/youtube/v3/search?key=${process.env.YOUTUBE_API_KEY}&q=${q}&videoDuration=medium&type=video&part=snippet&maxResults=1`
     );
-
-    const isoDuration = detailRes.data.items[0]?.contentDetails?.duration;
-    const durationSeconds = parseISODuration(isoDuration);
-
-    // Only return if duration >= 15 minutes
-    if (
-      durationSeconds >= MIN_VIDEO_LENGTH &&
-      durationSeconds <= MAX_VIDEO_LENGTH
-    ) {
-      return `https://www.youtube.com/watch?v=${videoId}`;
+    if (!data.items || data.items.length === 0) {
+      return null;
     }
+    return data.items[0].id.videoId;
+  } catch (error) {
+    console.error("YOUTUBE SEARCH ERROR:", error);
+    return null; // Fail gracefully (don't crash the app)
   }
-
-  return null; // fallback if no valid long-form video found
-}
-
-// Parse ISO 8601 duration (e.g. PT20M13S) to total seconds
-function parseISODuration(duration: string): number {
-  const regex = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/;
-  const [, hours, minutes, seconds] = duration.match(regex) || [];
-
-  return (
-    parseInt(hours || "0") * 3600 +
-    parseInt(minutes || "0") * 60 +
-    parseInt(seconds || "0")
-  );
 }

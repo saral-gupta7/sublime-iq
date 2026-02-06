@@ -1,110 +1,76 @@
-import { NextResponse, NextRequest } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import { fetchYoutubeVideo } from "@/lib/youtube";
+import { NextResponse } from "next/server";
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY!);
+import { google } from "@ai-sdk/google";
+import { streamText } from "ai";
+import { eq } from "drizzle-orm";
+import { z } from "zod";
 
-export async function POST(req: NextRequest) {
-  const { topic, language } = await req.json();
-  const targetLanguage = language?.trim() || "English";
+import { db } from "@/db";
+import { chapters, courses } from "@/db/schema";
+import { requireSession } from "@/lib/session";
+import { searchYoutube } from "@/lib/youtube";
 
-  if (!topic || !topic.trim()) {
-    return NextResponse.json(
-      {
-        error: "Please enter the query",
-      },
-      { status: 400 }
-    );
-  }
-  const prompt = `
+const generateSchema = z.object({
+  chapterId: z.string(),
+});
 
-  Respond ONLY with a **JSON array in camelCase** like:
-  [
-    {
-      "title": "Lesson Title",
-      "summary": "This lesson explains...",
-      "youtubeQuery": "How layout grids work in UI design",
-      "articleContent": "## Grids Matter\\n\\nContent here...\\n\\n"
-    },
-    ...
-  ]
-  Create a 5 to 6 part microcourse on the topic: "${topic}".Write all content, including summaries and explanations, in "${targetLanguage}".
-  
-  Each part must include:
-  
-  1. "title": A clear lesson title
-  2. "summary": A 3-4 sentence summary
-  3. "youtube_query": A high-quality YouTube search query string that would return helpful results
-  4. "article_content": Markdown content with:
-     - ## Headings
-     - At least 4 detailed paragraphs separated by space.
-     - Real-world explanations
-  RULES:
-  1. Video URLs from Youtube must not include Youtube Shorts. 
-  2. Give slighly long form content i.e content with atleast 15-20 video length priority.
-  3. Give channel who specialize in the niche priority over general content creators.
-  4. If there are university courses for core engineering subjects, for example: MIT Opencourseware, Stanford, Oxford for the niches, give those videos priority. 
-  5. Prioritize videos that are teaching content over roadmap videos.
-  
-  `;
-
-  const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" });
-
-  type Lesson = {
-    title: string;
-    summary: string;
-    youtubeQuery: string;
-    articleContent: string;
-    youtubeUrl: string;
-  };
-
+export async function POST(req: Request) {
   try {
-    const result = await model.generateContent({
-      contents: [
-        {
-          role: "user",
-          parts: [{ text: prompt }],
-        },
-      ],
+    const session = await requireSession();
+
+    const body = await req.json();
+    const { chapterId } = generateSchema.parse(body);
+
+    const chapter = await db.query.chapters.findFirst({
+      where: eq(chapters.id, chapterId),
+      with: {
+        course: true,
+      },
     });
 
-    const responseText = await result.response.text();
-
-    let cleanedResponse = responseText.trim();
-
-    // Remove markdown blocks
-    if (cleanedResponse.startsWith("```json")) {
-      cleanedResponse = cleanedResponse
-        .replace(/```json\n?/, "")
-        .replace(/\n?```$/, "");
-    } else if (cleanedResponse.startsWith("```")) {
-      cleanedResponse = cleanedResponse
-        .replace(/```\n?/, "")
-        .replace(/\n?```$/, "");
+    if (!chapter || !chapter.course) {
+      return new NextResponse("Chapter not found", { status: 404 });
     }
 
-    const parsed = JSON.parse(cleanedResponse);
-
-    // Don't assume it matches camelCase. Transform it manually:
-    const enrichedLessons: Lesson[] = await Promise.all(
-      parsed.map(async (lesson: Lesson) => {
-        const url = await fetchYoutubeVideo(lesson.youtubeQuery);
-        return {
-          title: lesson.title,
-          summary: lesson.summary,
-          youtubeQuery: lesson.youtubeQuery,
-          articleContent: lesson.articleContent,
-          youtubeUrl: url,
-        };
-      })
+    const videoPromise = searchYoutube(
+      chapter.youtubeQuery || `${chapter.course.topic} ${chapter.title}`
     );
 
-    return NextResponse.json({ lessons: enrichedLessons });
-  } catch (error) {
-    console.error("Error:", error);
-    return NextResponse.json({
-      error: "Could not generate or parse content from Gemini",
-      details: error instanceof Error ? error.message : "Unknown error",
+    const prompt = `
+      You are an expert teacher.
+      Course Topic: "${chapter.course.topic}"
+      Chapter Title: "${chapter.title}"
+      Level: "${chapter.course.level || "Beginner"}"
+      
+      Write a comprehensive educational article for this chapter.
+      - Use clear, engaging language.
+      - Use Markdown formatting (## Headings, **Bold**, lists).
+      - Include a code example if relevant to the topic.
+      - Keep it between 500-800 words.
+      - Do NOT include the title at the top (we already have it).
+    `;
+
+    const result = await streamText({
+      model: google("gemini-1.5-flash"),
+      prompt: prompt,
+      onFinish: async ({ text }) => {
+        // 6. DB UPDATE (Runs in background after stream finishes)
+        const videoId = await videoPromise;
+
+        await db
+          .update(chapters)
+          .set({
+            content: text, // Save the full AI text
+            videoId: videoId, // Save the Youtube ID
+            status: "completed",
+          })
+          .where(eq(chapters.id, chapterId));
+      },
     });
+
+    return result.toTextStreamResponse();
+  } catch (error) {
+    console.error("GENERATION ERROR:", error);
+    return new NextResponse("Error generating content", { status: 500 });
   }
 }

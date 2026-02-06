@@ -1,4 +1,4 @@
-\*# 🧠 Sublime IQ - AI-Powered Microcourse Generator
+\*# 🧠 Proximity AI - AI-Powered Course Generator
 
 > **"Learning has never been this personalized. Enter any topic, get a complete microcourse in seconds."**
 
@@ -74,7 +74,6 @@ Sublime IQ is an intelligent learning platform that harnesses the power of AI to
    ```
 
    **Getting API Keys:**
-
    - **Gemini API Key**: Visit [Google AI Studio](https://makersuite.google.com/app/apikey) to create your API key
    - **YouTube Data API Key**: Go to [Google Cloud Console](https://console.cloud.google.com/), enable YouTube Data API v3, and create credentials
 
@@ -95,6 +94,4 @@ Sublime IQ is an intelligent learning platform that harnesses the power of AI to
 4. Navigate through lessons using the sidebar
 5. Watch recommended videos and read detailed content for each lesson
 
-
 **Built with ❤️ for learners everywhere. Start your learning journey today with Sublime IQ!**
-
