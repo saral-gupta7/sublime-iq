@@ -1,6 +1,9 @@
 import type { AdapterAccount } from "@auth/core/adapters";
+import { relations } from "drizzle-orm";
 import {
+  boolean,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
   text,
@@ -71,9 +74,44 @@ export const courses = pgTable("courses", {
   id: text("id")
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
-  title: text("title").notNull(),
-  description: text("description"),
   userId: text("userId")
     .notNull()
     .references(() => users.id, { onDelete: "cascade" }),
+  topic: text("topic").notNull(),
+  level: text("level").default("Beginner"),
+  language: text("language").default("English"),
+  isPublished: boolean("isPublished").default(false),
+
+  createdAt: timestamp("createdAt").defaultNow(),
+  updatedAt: timestamp("updatedAt"),
 });
+
+export const chapters = pgTable("chapters", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  courseId: text("courseId")
+    .notNull()
+    .references(() => courses.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  order: integer("order").notNull(),
+
+  content: jsonb("content").notNull(),
+  summary: text("summary"),
+
+  youtubeQuery: text("youtubeQuery"),
+  videoId: text("videoId"),
+
+  status: text("status").default("pending"),
+});
+
+export const courseRelations = relations(courses, ({ many }) => ({
+  chapters: many(chapters),
+}));
+
+export const chapterRelations = relations(chapters, ({ one }) => ({
+  course: one(courses, {
+    fields: [chapters.courseId],
+    references: [courses.id],
+  }),
+}));

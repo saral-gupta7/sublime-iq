@@ -1,13 +1,16 @@
 "use client";
 
-import axios from "axios";
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
-import { motion } from "motion/react";
-import CourseBar from "@/components/CourseBar";
 import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+
+import { useParams } from "next/navigation";
+
+import axios from "axios";
+import { motion } from "motion/react";
 import rehypeRaw from "rehype-raw";
+import remarkGfm from "remark-gfm";
+
+import CourseBar from "@/components/CourseBar";
 
 type Lesson = {
   id: string;
@@ -60,15 +63,15 @@ const CoursePage = () => {
           delay: 1,
         }}
       >
-        <div className="px-10 max-w-3xl mx-auto flex flex-col bg-neutral-800">
+        <div className="mx-auto flex max-w-3xl flex-col bg-neutral-800 px-10">
           {/* {courseTitle} */}
         </div>
         {lessons[selectedIndex] && (
-          <div className="flex px-10 py-20 overflow-y-auto max-w-3xl mx-auto flex-col gap-5">
-            <h1 className="flex flex-wrap text-lg md:text-3xl font-bold mb-4">
+          <div className="mx-auto flex max-w-3xl flex-col gap-5 overflow-y-auto px-10 py-20">
+            <h1 className="mb-4 flex flex-wrap text-lg font-bold md:text-3xl">
               {lessons[selectedIndex].title}
             </h1>
-            <p className="text-sm md:text-md text-justify">
+            <p className="md:text-md text-justify text-sm">
               {lessons[selectedIndex].summary}
             </p>
             {lessons[selectedIndex].youtubeUrl && (
@@ -79,16 +82,16 @@ const CoursePage = () => {
                   "watch?v=",
                   "embed/"
                 )}
-                className="rounded-lg mb-6"
+                className="mb-6 rounded-lg"
               />
             )}
             <div className="prose prose-sm md:prose-base prose-invert max-w-none text-justify">
-              <ReactMarkdowssn
+              <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeRaw]}
               >
                 {lessons[selectedIndex].articleContent}
-              </ReactMarkdowssn>
+              </ReactMarkdown>
             </div>
           </div>
         )}

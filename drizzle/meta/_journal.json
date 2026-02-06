@@ -22,6 +22,13 @@
       "when": 1770317550067,
       "tag": "0002_cooing_morg",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1770410484910,
+      "tag": "0003_brainy_black_queen",
+      "breakpoints": true
     }
   ]
 }
