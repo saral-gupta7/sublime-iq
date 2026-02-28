@@ -1,153 +1,126 @@
 "use client";
 
-import { useRef } from "react";
+import Link from "next/link";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/all";
+import { ArrowRight, Command, Play, Sparkles } from "lucide-react";
+import { motion } from "motion/react";
 
-import { cn } from "@/lib/utils";
+const stats = [
+  { value: "5", label: "AI-generated chapters" },
+  { value: "< 40s", label: "Typical generation time" },
+  { value: "1", label: "Unified course workspace" },
+];
 
-gsap.registerPlugin(ScrollTrigger);
 const HeroSection = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const blockRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom 10%",
-        scrub: true,
-        pin: true,
-      },
-    });
-
-    tl.to(blockRef.current, {
-      top: "0",
-      left: "0",
-      right: "0",
-      bottom: "0",
-      borderRadius: "0",
-      duration: 1,
-    });
-  });
-
   return (
-    <section
-      className="relative min-h-screen w-screen overflow-hidden"
-      ref={sectionRef}
-    >
-      <div
-        className={cn(
-          "absolute top-30 right-5 bottom-5 left-5 bg-[#dadada]",
-          "rounded-4xl"
-        )}
-        ref={blockRef}
-      ></div>
-
+    <section className="relative overflow-hidden bg-[#070707] px-4 pb-18 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute right-10 bottom-10 h-96 w-96 rounded-full bg-[#0A0A0A]/15 blur-3xl" />
+        <div className="absolute left-[-160px] top-[-220px] h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,_rgba(71,143,235,0.28),_transparent_70%)]" />
+        <div className="absolute bottom-[-220px] right-[-120px] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,_rgba(196,255,69,0.22),_transparent_70%)]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-20">
-        <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-          <div className="flex flex-col gap-6">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 text-xs font-semibold tracking-widest text-black/70 uppercase backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-[#0A0A0A]" />
-              Built for modern teams
-            </div>
+      <div className="relative mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
+            <Sparkles className="h-3.5 w-3.5" />
+            Proximity AI microcourse engine
+          </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-balance text-[#0A0A0A] sm:text-5xl lg:text-6xl">
-              The sleek AI workspace to
-              <span className="block text-[#0A0A0A]/70">
-                design, build, and scale courses
-              </span>
-            </h1>
+          <h1 className="mt-6 text-3xl font-semibold leading-[1.06] tracking-tight text-[#f4f4f2] sm:text-4xl lg:text-6xl">
+            Turn any topic into
+            <span className="block text-white/55">a complete microcourse,</span>
+            <span className="block">ready to learn instantly.</span>
+          </h1>
 
-            <p className="max-w-xl text-base text-pretty text-black/70 sm:text-lg">
-              Proximity AI unifies content, video, and workflows into one fast,
-              elegant platform. Ship learning experiences in days, not weeks.
-            </p>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/68 sm:text-lg">
+            Enter a topic. Proximity AI generates a 5-chapter course outline,
+            rich lesson content, and matching YouTube resources in one clean
+            workflow.
+          </p>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <button className="rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-semibold tracking-wider text-[#dadada] uppercase shadow-[0_20px_60px_-20px_rgba(0,0,0,0.45)]">
-                Start free trial
-              </button>
-              <button className="rounded-full border border-black/20 bg-white/70 px-6 py-3 text-sm font-semibold tracking-wider text-[#0A0A0A] uppercase backdrop-blur">
-                Watch demo
-              </button>
-            </div>
-
-            <div className="grid max-w-xl grid-cols-3 gap-4 pt-4 text-sm text-black/70">
-              <div className="flex flex-col gap-1">
-                <span className="text-xl font-bold text-[#0A0A0A]">2.4x</span>
-                <span>Faster course launches</span>
-              </div>
-              <div className="flex flex-col gap-1">
-                <span className="text-xl font-bold text-[#0A0A0A]">98%</span>
-                <span>Creator satisfaction</span>
-              </div>
-              <div className="flex flex-col gap-1">
-                <span className="text-xl font-bold text-[#0A0A0A]">120+</span>
-                <span>Templates ready</span>
-              </div>
-            </div>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/create"
+              className="inline-flex items-center gap-2 rounded-full bg-[#c4ff45] px-6 py-3 text-sm font-semibold text-black transition hover:translate-y-[-1px] hover:bg-[#d4ff72]"
+            >
+              Create your first course
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/features"
+              className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/5 px-6 py-3 text-sm font-semibold text-white/85 transition hover:border-white/30 hover:text-white"
+            >
+              <Play className="h-4 w-4" />
+              See platform flow
+            </Link>
           </div>
 
-          <div className="relative">
-            <div className="absolute -inset-6 rounded-4xl border border-black/10 bg-white/50 shadow-[0_40px_120px_-60px_rgba(0,0,0,0.6)] backdrop-blur" />
-            <div className="relative rounded-3xl border border-black/10 bg-white/80 p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.45)] backdrop-blur">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold tracking-widest text-black/60 uppercase">
-                    Live preview
-                  </p>
-                  <h3 className="text-lg font-bold text-[#0A0A0A]">
-                    Course Builder
-                  </h3>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  <span className="text-xs font-medium text-black/60">
-                    Syncing
-                  </span>
-                </div>
+          <div className="mt-8 grid max-w-2xl gap-4 sm:grid-cols-3">
+            {stats.map((item) => (
+              <div key={item.label}>
+                <p className="text-2xl font-semibold tracking-tight text-[#f4f4f2]">
+                  {item.value}
+                </p>
+                <p className="text-sm text-white/56">{item.label}</p>
               </div>
-
-              <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-black/10 bg-[#0A0A0A]/5 p-4">
-                  <p className="text-sm font-semibold text-[#0A0A0A]">
-                    AI Lesson Outline
-                  </p>
-                  <p className="text-xs text-black/60">
-                    Drafted in 18 seconds · 6 modules
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-black/10 bg-white p-4">
-                  <p className="text-sm font-semibold text-[#0A0A0A]">
-                    Video Script
-                  </p>
-                  <p className="text-xs text-black/60">
-                    Narration + on-screen prompts
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-black/10 bg-white p-4">
-                  <p className="text-sm font-semibold text-[#0A0A0A]">
-                    Publishing
-                  </p>
-                  <div className="mt-3 h-2 w-full rounded-full bg-black/10">
-                    <div className="h-2 w-2/3 rounded-full bg-[#0A0A0A]" />
-                  </div>
-                  <p className="mt-2 text-xs text-black/60">
-                    Estimated completion: 3 min
-                  </p>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="rounded-[2rem] border border-white/12 bg-[#101010] p-6 shadow-[0_38px_90px_-52px_rgba(0,0,0,0.75)] sm:p-7"
+        >
+          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.13em] text-white/55 uppercase">
+                Live builder session
+              </p>
+              <h3 className="text-lg font-semibold text-[#f4f4f2]">
+                Topic: Product analytics onboarding
+              </h3>
+            </div>
+            <span className="rounded-full bg-[#c4ff45] px-3 py-1 text-xs font-semibold text-black">
+              Drafting
+            </span>
+          </div>
+
+          <div className="space-y-4 pt-5">
+            {[
+              "Chapter map generated",
+              "Lesson content streaming",
+              "Video suggestions attached",
+            ].map((step, idx) => (
+              <div
+                key={step}
+                className="rounded-2xl border border-white/10 bg-[#161616] px-4 py-3"
+              >
+                <div className="flex items-center justify-between">
+                  <p className="text-sm font-medium text-white/82">{step}</p>
+                  <span className="text-xs text-white/45">0{idx + 1}</span>
+                </div>
+                <div className="mt-2 h-1.5 rounded-full bg-white/10">
+                  <div
+                    className={`h-1.5 rounded-full bg-[#c4ff45] ${
+                      idx === 0 ? "w-full" : idx === 1 ? "w-2/3" : "w-1/2"
+                    }`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 flex items-center gap-2 rounded-2xl border border-white/10 bg-black p-4 text-[#f4f4f2]">
+            <Command className="h-4 w-4 text-[#c4ff45]" />
+            <p className="text-sm">Course ready to open in dashboard view</p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -29,8 +29,6 @@ export default async function CoursePage({ params }: Props) {
 
   let course = (await redis.get<CourseWithChapters>(cacheKey)) ?? null;
 
-  // 🔄 If cached data exists but may be stale (e.g. newly generated lessons),
-  // revalidate when any chapter content is missing
   if (course && course.chapters?.some((c) => !c.content)) {
     const freshCourse = await db.query.courses.findFirst({
       where: eq(courses.id, courseId),
@@ -47,7 +45,6 @@ export default async function CoursePage({ params }: Props) {
     }
   }
 
-  // 2️⃣ If cache miss → fetch from DB
   if (!course) {
     course =
       (await db.query.courses.findFirst({
@@ -64,37 +61,30 @@ export default async function CoursePage({ params }: Props) {
     }
   }
 
-  if (!course) {
-    console.log("Course not found in DB");
-    return redirect("/");
-  }
-
-  if (course.userId !== session.user.id) {
-    console.log("User is not the owner");
-    return redirect("/");
-  }
+  if (!course) return redirect("/");
+  if (course.userId !== session.user.id) return redirect("/");
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-white px-6 py-4">
-        <div className="flex items-center gap-4">
+    <div className="flex min-h-screen flex-col bg-[#070707]">
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0c0c0c]/95 px-5 py-4 backdrop-blur sm:px-6">
+        <div className="flex items-center gap-3 sm:gap-4">
           <Link
             href="/courses"
-            className="flex items-center text-sm text-gray-500 transition hover:text-black"
+            className="flex items-center text-sm text-white/60 transition hover:text-white"
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
             Back
           </Link>
-          <h1 className="text-xl font-bold text-gray-900">
-            <span className="mr-2 font-normal text-gray-400">Course:</span>
+          <h1 className="text-lg font-semibold tracking-tight text-[#f4f4f2] sm:text-xl">
+            <span className="mr-2 font-normal text-white/45">Course:</span>
             {course.topic}
           </h1>
         </div>
-        <div className="hidden text-sm text-gray-500 sm:block">
-          <span className="mr-2 rounded bg-gray-100 px-2 py-1 text-xs font-medium">
+        <div className="hidden text-sm text-white/60 sm:block">
+          <span className="mr-2 rounded-full border border-white/15 bg-white/5 px-2 py-1 text-xs font-medium">
             {course.language}
           </span>
-          <span className="rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700">
+          <span className="rounded-full bg-[#c4ff45] px-2 py-1 text-xs font-medium text-black">
             {course.level}
           </span>
         </div>

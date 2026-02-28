@@ -1,80 +1,84 @@
 "use client";
 
-import { Brain, Infinity, Target, Zap } from "lucide-react";
+import { Bot, Gauge, Layers3, Route } from "lucide-react";
 import { motion } from "motion/react";
 
-const features = [
+const points = [
   {
-    icon: Zap,
-    title: "Lightning Fast",
+    icon: Bot,
+    title: "AI tuned for education",
     description:
-      "Generate complete microcourses in seconds, not hours. Start learning immediately.",
+      "Course output is chapter-aware and intentionally structured for real learning journeys.",
   },
   {
-    icon: Brain,
-    title: "AI-Powered",
+    icon: Gauge,
+    title: "Fast from prompt to publish",
     description:
-      "Leveraging Google Gemini for high-quality, structured educational content.",
+      "Generation + chapter rendering keeps momentum high for creators and teams.",
   },
   {
-    icon: Target,
-    title: "Focused Learning",
+    icon: Route,
+    title: "Clear learner progression",
     description:
-      "5-6 concise lessons that get straight to the point. No fluff, just knowledge.",
+      "Lesson sequencing is designed to move from fundamentals to practical application.",
   },
   {
-    icon: Infinity,
-    title: "Unlimited Topics",
+    icon: Layers3,
+    title: "One platform, less context switching",
     description:
-      "Any subject, any skill, any interest - generate courses on literally anything.",
+      "Topic intake, generation, and course playback live in one cohesive workspace.",
   },
 ];
 
 const WhyChooseUs = () => {
   return (
-    <section className="bg-gradient-to-b from-black to-neutral-950 px-6 py-20">
-      <div className="mx-auto max-w-6xl">
+    <section className="bg-[#070707] px-4 py-20 sm:px-6">
+      <div className="mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16 text-center"
+          transition={{ duration: 0.45 }}
+          className="rounded-[2rem] border border-white/12 bg-[#c4ff45] p-8 text-black sm:p-10"
         >
-          <h2 className="mb-4 text-4xl font-bold text-white md:text-5xl">
-            Why Choose Sublime IQ?
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-neutral-400">
-            The smartest way to learn anything, anywhere, anytime
+          <p className="text-xs font-semibold tracking-[0.13em] text-black/65 uppercase">
+            Why Proximity AI
           </p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">
+            Modern SaaS UX, purpose-built for course generation
+          </h2>
+          <p className="mt-5 text-sm leading-relaxed text-black/75 sm:text-base">
+            This is not a generic chatbot wrapper. It is a dedicated product for
+            turning ideas into teachable, chaptered, media-backed content.
+          </p>
+          <div className="mt-8 rounded-2xl border border-black/20 bg-black/5 p-5">
+            <p className="text-3xl font-semibold">5x faster</p>
+            <p className="mt-1 text-sm text-black/70">
+              course drafting compared to manual lesson planning workflows.
+            </p>
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+        <div className="grid gap-5 sm:grid-cols-2">
+          {points.map((point, idx) => (
+            <motion.article
+              key={point.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="group"
+              transition={{ duration: 0.4, delay: idx * 0.07 }}
+              className="rounded-3xl border border-white/12 bg-[#101010] p-6"
             >
-              <div className="relative h-full rounded-xl border border-neutral-800 bg-neutral-900/30 p-8 backdrop-blur-sm transition-all duration-300 hover:border-violet-500/50">
-                <div className="flex items-start gap-6">
-                  <div className="rounded-lg bg-violet-500/10 p-3 transition-colors duration-300 group-hover:bg-violet-500/20">
-                    <feature.icon className="h-7 w-7 text-violet-400" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="mb-3 text-2xl font-semibold text-white">
-                      {feature.title}
-                    </h3>
-                    <p className="leading-relaxed text-neutral-400">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10">
+                <point.icon className="h-5 w-5 text-[#c4ff45]" />
               </div>
-            </motion.div>
+              <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#f4f4f2]">
+                {point.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/62">
+                {point.description}
+              </p>
+            </motion.article>
           ))}
         </div>
       </div>

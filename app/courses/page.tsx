@@ -16,7 +16,6 @@ export default async function GalleryPage() {
 
   let userCourses = await redis.get<(typeof courses.$inferSelect)[]>(cacheKey);
 
-  // If cache is missing OR cached empty (stale state), refetch from DB
   if (!userCourses || userCourses.length === 0) {
     const freshCourses = await db
       .select()
@@ -32,66 +31,66 @@ export default async function GalleryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-8 flex items-center justify-between">
-          <h1 className="flex items-center gap-2 text-3xl font-bold text-gray-900">
-            <LayoutDashboard className="h-8 w-8 text-blue-600" />
+    <div className="min-h-screen bg-[#070707] px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#f4f4f2] sm:text-3xl">
+            <LayoutDashboard className="h-7 w-7 text-[#c4ff45]" />
             My Courses
           </h1>
-          <Link href="/create" className="z-30 flex items-center gap-5">
-            <span className="rounded-lg bg-black px-6 py-2 text-white transition hover:bg-gray-800">
+
+          <div className="flex items-center gap-3">
+            <Link
+              href="/create"
+              className="rounded-full bg-[#c4ff45] px-5 py-2 text-sm font-semibold text-black transition hover:bg-[#d4ff72]"
+            >
               + Create New
-            </span>
-          </Link>
-          <SignOutButton />
+            </Link>
+            <SignOutButton />
+          </div>
         </div>
 
-        {/* COURSE GRID */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {userCourses.map((course) => (
             <Link
               key={course.id}
               href={`/courses/${course.id}`}
               className="group block"
             >
-              <div className="rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-blue-200 hover:shadow-lg">
+              <div className="rounded-2xl border border-white/12 bg-[#101010] p-6 transition-all hover:border-[#c4ff45]/55 hover:shadow-[0_26px_80px_-56px_rgba(196,255,69,0.5)]">
                 <div className="mb-4 flex items-start justify-between">
-                  <div className="rounded-lg bg-blue-50 p-3 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                  <div className="rounded-lg bg-white/10 p-3 text-[#c4ff45] transition-colors group-hover:bg-[#c4ff45] group-hover:text-black">
                     <BookOpen className="h-6 w-6" />
                   </div>
-                  <span className="rounded bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600">
+                  <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-white/70">
                     {course.level}
                   </span>
                 </div>
 
-                <h3 className="mb-2 line-clamp-2 text-lg font-bold text-gray-900 transition-colors group-hover:text-blue-600">
+                <h3 className="mb-2 line-clamp-2 text-base font-semibold text-[#f4f4f2] transition-colors group-hover:text-[#c4ff45] sm:text-lg">
                   {course.topic}
                 </h3>
 
-                <div className="mt-4 flex items-center justify-between text-sm text-gray-500">
+                <div className="mt-4 flex items-center justify-between text-xs text-white/50 sm:text-sm">
                   <span>{course.language}</span>
-                  <span>
-                    {new Date(course.createdAt!).toLocaleDateString()}
-                  </span>
+                  <span>{new Date(course.createdAt!).toLocaleDateString()}</span>
                 </div>
               </div>
             </Link>
           ))}
 
-          {/* EMPTY STATE */}
           {userCourses.length === 0 && (
-            <div className="col-span-full rounded-xl border border-dashed border-gray-300 bg-white py-20 text-center">
-              <BookOpen className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-              <h3 className="text-lg font-medium text-gray-900">
+            <div className="col-span-full rounded-2xl border border-dashed border-white/20 bg-[#101010] py-20 text-center">
+              <BookOpen className="mx-auto mb-4 h-12 w-12 text-white/25" />
+              <h3 className="text-base font-medium text-[#f4f4f2] sm:text-lg">
                 No courses yet
               </h3>
-              <p className="mb-6 text-gray-500">
+              <p className="mb-6 text-white/50">
                 Create your first AI-generated course to get started.
               </p>
               <Link
                 href="/create"
-                className="font-semibold text-blue-600 hover:underline"
+                className="font-semibold text-[#c4ff45] hover:underline"
               >
                 Create Course &rarr;
               </Link>

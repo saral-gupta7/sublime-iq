@@ -1,236 +1,132 @@
 "use client";
 
-import { Check, Crown, Sparkles, Zap } from "lucide-react";
+import Link from "next/link";
+
+import { ArrowRight, Check } from "lucide-react";
 import { motion } from "motion/react";
 
 const plans = [
   {
-    name: "Free",
-    icon: Sparkles,
+    name: "Explorer",
     price: "$0",
     period: "forever",
-    description: "Perfect for casual learners exploring new topics",
-    features: [
-      "5 courses per month",
-      "Basic course generation",
-      "YouTube video integration",
-      "Standard support",
-      "5-6 lessons per course",
-      "Community access",
+    description: "Best for testing topic ideas and creating your first microcourses.",
+    cta: "Start free",
+    href: "/login",
+    highlight: false,
+    items: [
+      "Up to 5 generated courses / month",
+      "Standard chapter generation",
+      "Chapter video suggestions",
+      "Basic support",
     ],
-    notIncluded: [
-      "Priority generation",
-      "Advanced customization",
-      "Export options",
-    ],
-    cta: "Get Started",
-    popular: false,
-    gradient: "from-cyan-500 to-blue-500",
   },
   {
-    name: "Pro",
-    icon: Zap,
-    price: "$9",
+    name: "Creator",
+    price: "$15",
     period: "per month",
-    description: "For serious learners and knowledge seekers",
-    features: [
-      "Unlimited courses",
-      "Priority AI generation",
-      "Advanced customization",
-      "Export to PDF/Markdown",
-      "Custom lesson count",
-      "Priority support",
-      "Ad-free experience",
-      "Early feature access",
+    description: "For regular creators shipping high-volume lessons weekly.",
+    cta: "Go Creator",
+    href: "/login",
+    highlight: true,
+    items: [
+      "Unlimited course generation",
+      "Priority content generation",
+      "Advanced course customization",
+      "Faster support response",
+      "Future premium features",
     ],
-    notIncluded: [],
-    cta: "Start Pro Trial",
-    popular: true,
-    gradient: "from-purple-500 to-pink-500",
   },
   {
-    name: "Enterprise",
-    icon: Crown,
+    name: "Team",
     price: "Custom",
-    period: "contact us",
-    description: "For teams and organizations",
-    features: [
-      "Everything in Pro",
-      "Team collaboration",
-      "Custom AI training",
-      "White-label options",
-      "Dedicated support",
-      "API access",
-      "Analytics dashboard",
-      "SSO integration",
+    period: "annual",
+    description: "For organizations managing collaborative learning programs.",
+    cta: "Talk to us",
+    href: "/about",
+    highlight: false,
+    items: [
+      "Everything in Creator",
+      "Team onboarding support",
+      "Priority roadmap requests",
+      "Dedicated account partnership",
     ],
-    notIncluded: [],
-    cta: "Contact Sales",
-    popular: false,
-    gradient: "from-orange-500 to-red-500",
   },
 ];
 
 const Pricing = () => {
   return (
-    <div className="relative min-h-screen w-full bg-black">
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(6, 182, 212, 0.25), transparent 70%), #000000",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-20 md:px-10">
+    <main className="min-h-screen bg-[#070707] px-4 py-14 sm:px-6 sm:py-20">
+      <section className="mx-auto w-full max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-20 text-center"
+          transition={{ duration: 0.45 }}
+          className="grid gap-8 lg:grid-cols-[1fr_1fr]"
         >
-          <h1 className="mb-6 text-5xl font-bold text-white md:text-7xl">
-            Simple, Transparent Pricing
+          <h1 className="text-3xl font-semibold tracking-tight text-[#f4f4f2] sm:text-5xl">
+            Clear plans for course creation at any scale
           </h1>
-          <p className="mx-auto max-w-3xl text-xl text-neutral-400">
-            Choose the perfect plan for your learning journey. Upgrade,
-            downgrade, or cancel anytime.
-          </p>
+          <div className="max-w-xl text-base leading-relaxed text-white/64 sm:ml-auto sm:text-lg">
+            Pick a plan based on how often you generate microcourses. Upgrade
+            when you need faster throughput and team-level support.
+          </div>
         </motion.div>
 
-        <div className="mb-16 grid gap-8 md:grid-cols-3">
-          {plans.map((plan, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {plans.map((plan, idx) => (
+            <motion.article
+              key={plan.name}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`group relative ${plan.popular ? "md:-mt-4" : ""}`}
+              transition={{ duration: 0.35, delay: idx * 0.06 }}
+              className={`rounded-[2rem] border p-7 sm:p-8 ${
+                plan.highlight
+                  ? "border-[#c4ff45]/60 bg-[#111111] text-[#f4f4f2]"
+                  : "border-white/12 bg-[#101010] text-[#f4f4f2]"
+              }`}
             >
-              {plan.popular && (
-                <div className="absolute -top-5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-1 text-sm font-semibold text-white">
-                  Most Popular
-                </div>
+              {plan.highlight && (
+                <span className="inline-flex rounded-full border border-[#c4ff45]/50 px-3 py-1 text-xs font-semibold tracking-[0.1em] uppercase text-[#c4ff45]">
+                  Most popular
+                </span>
               )}
 
-              <div
-                className={`absolute inset-0 bg-gradient-to-r ${plan.gradient} rounded-2xl opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-10`}
-              />
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight">
+                {plan.name}
+              </h2>
+              <p className="mt-2 text-sm text-white/66">{plan.description}</p>
 
-              <div
-                className={`relative flex h-full flex-col rounded-2xl border bg-neutral-900/50 p-8 backdrop-blur-sm transition-all duration-300 ${
-                  plan.popular
-                    ? "border-purple-500/50 shadow-lg shadow-purple-500/20"
-                    : "border-neutral-800 hover:border-cyan-500/50"
+              <div className="mt-7 border-y border-white/10 py-6">
+                <p className="text-3xl font-semibold tracking-tight">{plan.price}</p>
+                <p className="text-sm text-white/50">/ {plan.period}</p>
+              </div>
+
+              <ul className="mt-6 space-y-3">
+                {plan.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-sm text-white/82">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#c4ff45]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href={plan.href}
+                className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${
+                  plan.highlight
+                    ? "bg-[#c4ff45] text-black hover:bg-[#d4ff72]"
+                    : "border border-white/20 text-[#f4f4f2] hover:border-white/35"
                 }`}
               >
-                <div className="mb-6">
-                  <div
-                    className={`inline-flex rounded-xl bg-gradient-to-r p-3 ${plan.gradient} mb-4`}
-                  >
-                    <plan.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <h3 className="mb-2 text-2xl font-bold text-white">
-                    {plan.name}
-                  </h3>
-                  <p className="text-sm text-neutral-400">{plan.description}</p>
-                </div>
-
-                <div className="mb-6">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-5xl font-bold text-white">
-                      {plan.price}
-                    </span>
-                    <span className="text-neutral-400">/{plan.period}</span>
-                  </div>
-                </div>
-
-                <button
-                  className={`mb-8 w-full rounded-lg py-3 font-semibold transition-all duration-300 ${
-                    plan.popular
-                      ? "bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600"
-                      : "border border-neutral-700 text-white hover:border-neutral-600 hover:bg-neutral-800"
-                  }`}
-                >
-                  {plan.cta}
-                </button>
-
-                <div className="flex-1 space-y-4">
-                  {plan.features.map((feature, featureIndex) => (
-                    <div key={featureIndex} className="flex items-start gap-3">
-                      <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-400" />
-                      <span className="text-sm text-neutral-300">
-                        {feature}
-                      </span>
-                    </div>
-                  ))}
-                  {plan.notIncluded.map((feature, featureIndex) => (
-                    <div
-                      key={featureIndex}
-                      className="flex items-start gap-3 opacity-40"
-                    >
-                      <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-neutral-600" />
-                      <span className="text-sm text-neutral-500 line-through">
-                        {feature}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+                {plan.cta}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </motion.article>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center"
-        >
-          <div className="rounded-2xl border border-neutral-800 bg-neutral-900/30 p-12 backdrop-blur-sm">
-            <h3 className="mb-4 text-3xl font-bold text-white">
-              Not sure which plan is right for you?
-            </h3>
-            <p className="mx-auto mb-8 max-w-2xl text-neutral-400">
-              Start with our free plan and upgrade anytime. All plans include
-              our core features and 24/7 support.
-            </p>
-            <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <a href="/create">
-                <button className="rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 px-8 py-3 font-semibold text-white transition-all duration-300 hover:from-cyan-600 hover:to-blue-600">
-                  Try Free Now
-                </button>
-              </a>
-              <a href="/about">
-                <button className="rounded-lg border border-neutral-700 px-8 py-3 font-semibold text-white transition-all duration-300 hover:border-neutral-600">
-                  Learn More
-                </button>
-              </a>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-16 grid gap-8 text-center md:grid-cols-3"
-        >
-          <div>
-            <div className="mb-2 text-3xl font-bold text-cyan-400">30-day</div>
-            <div className="text-neutral-400">Money-back guarantee</div>
-          </div>
-          <div>
-            <div className="mb-2 text-3xl font-bold text-cyan-400">24/7</div>
-            <div className="text-neutral-400">Customer support</div>
-          </div>
-          <div>
-            <div className="mb-2 text-3xl font-bold text-cyan-400">Cancel</div>
-            <div className="text-neutral-400">Anytime, no questions</div>
-          </div>
-        </motion.div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 

@@ -1,44 +1,43 @@
-import React from "react";
-
 import Link from "next/link";
 
+import { Sparkles } from "lucide-react";
+
 import { navItems } from "@/constants/constant";
-import { cn } from "@/lib/utils";
 
 const Navbar = () => {
   return (
-    <aside className="sticky top-0 z-50 h-16 w-full bg-[#dadada]">
-      <div
-        className={cn(
-          "absolute inset-0",
-          "grid grid-cols-3 place-items-center px-8"
-        )}
-      >
-        <h1 className="text-2xl font-extrabold tracking-tighter">
-          <Link href={"/"}>Proximity AI</Link>
-        </h1>
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070707]/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-[#f4f4f2]"
+        >
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#f4f4f2] text-black">
+            <Sparkles className="h-4 w-4" />
+          </span>
+          Proximity AI
+        </Link>
 
-        <ul className="flex gap-7 uppercase">
+        <nav className="hidden items-center gap-7 md:flex">
           {navItems.map(({ key, label, path }) => (
-            <Link href={path} key={key}>
+            <Link
+              key={key}
+              href={path}
+              className="text-sm font-medium text-white/65 transition-colors hover:text-white"
+            >
               {label}
             </Link>
           ))}
-        </ul>
+        </nav>
 
-        <div>
-          <Link
-            href={"/login"}
-            className={cn(
-              "bg-[#0A0A0A] text-[#dadada]",
-              "rounded-full px-5 py-2 font-medium uppercase"
-            )}
-          >
-            Get Started
-          </Link>
-        </div>
+        <Link
+          href="/login"
+          className="rounded-full bg-[#c4ff45] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#d4ff72]"
+        >
+          Get started
+        </Link>
       </div>
-    </aside>
+    </header>
   );
 };
 
