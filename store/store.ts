@@ -1,3 +1,3 @@
 import { create } from "zustand";
 
-export const store = create((set) => {});
+export const store = create(() => ({}));

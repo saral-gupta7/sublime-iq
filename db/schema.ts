@@ -3,7 +3,6 @@ import { relations } from "drizzle-orm";
 import {
   boolean,
   integer,
-  jsonb,
   pgTable,
   primaryKey,
   text,
@@ -96,7 +95,7 @@ export const chapters = pgTable("chapters", {
   title: text("title").notNull(),
   order: integer("order").notNull(),
 
-  content: jsonb("content").notNull(),
+  content: text("content"),
   summary: text("summary"),
 
   youtubeQuery: text("youtubeQuery"),

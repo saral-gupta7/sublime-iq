@@ -9,11 +9,17 @@ import { chapters, courses } from "@/db/schema";
 import { requireSession } from "@/lib/session";
 import { validateTopic } from "@/lib/validator";
 
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY!);
+const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GENERATIVE_AI_API_KEY!);
 
 const createCourseSchema = z.object({
   topic: z.string().min(3).max(100),
 });
+const curriculumSchema = z.array(
+  z.object({
+    title: z.string(),
+    summary: z.string(),
+  })
+);
 
 export async function POST(request: NextRequest) {
   try {
@@ -53,7 +59,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
     const structurePrompt = `
       You are a strict curriculum designer.
       Topic: "${refinedTopic}"
@@ -75,7 +81,7 @@ export async function POST(request: NextRequest) {
       .text()
       .replace(/```json|```/g, "")
       .trim();
-    const curriculum = JSON.parse(responseText);
+    const curriculum = curriculumSchema.parse(JSON.parse(responseText));
 
     const [newCourse] = await db
       .insert(courses)
@@ -87,7 +93,7 @@ export async function POST(request: NextRequest) {
       })
       .returning();
 
-    const chaptersData = curriculum.map((chapter: any, index: number) => ({
+    const chaptersData = curriculum.map((chapter, index: number) => ({
       courseId: newCourse.id,
       title: chapter.title,
       summary: chapter.summary,

@@ -5,7 +5,7 @@ import HeroSection from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
 import WhyChooseUs from "@/components/WhyChooseUs";
 
-const Home = () => {
+const Home = async () => {
   return (
     <div>
       <HeroSection />

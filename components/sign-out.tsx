@@ -13,7 +13,7 @@ export function SignOutButton() {
     >
       <button
         type="submit"
-        className="flex items-center gap-2 rounded-lg bg-white/10 p-2 text-gray-300 transition-colors hover:bg-white/20 hover:text-white"
+        className="flex items-center gap-2 rounded-lg bg-red-600 p-2 text-gray-300 transition-colors"
         title="Sign out"
       >
         <LogOut className="h-5 w-5" />

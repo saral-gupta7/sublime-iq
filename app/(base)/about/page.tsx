@@ -84,7 +84,7 @@ const About = () => {
             </p>
             <p className="text-lg leading-relaxed text-neutral-300">
               We believe learning should be accessible, efficient, and engaging.
-              That's why we've combined cutting-edge AI technology with an
+              That&apos;s why we&apos;ve combined cutting-edge AI technology with an
               intuitive interface to make knowledge acquisition faster than
               ever.
             </p>
@@ -105,7 +105,7 @@ const About = () => {
               simplicity, and intelligence into a seamless user experience.
             </p>
             <p className="text-lg leading-relaxed text-neutral-300">
-              Our platform leverages the power of Google's Gemini AI to
+              Our platform leverages the power of Google&apos;s Gemini AI to
               understand your learning needs and generate comprehensive,
               structured courses that make complex topics accessible and
               engaging.

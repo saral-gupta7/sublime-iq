@@ -29,6 +29,13 @@
       "when": 1770410484910,
       "tag": "0003_brainy_black_queen",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1770414408575,
+      "tag": "0004_parallel_bucky",
+      "breakpoints": true
     }
   ]
 }
