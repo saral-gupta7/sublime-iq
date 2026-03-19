@@ -6,6 +6,9 @@
 body {
   background-color: #000;
   font-family: var(--font-main);
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 @theme {
@@ -139,8 +142,15 @@ body {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    color-scheme: dark;
+  }
   body {
     @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: rgb(196 255 69 / 0.25);
+    color: #f4f4f2;
   }
 }
 

@@ -7,7 +7,7 @@ import { navItems } from "@/constants/constant";
 const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070707]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-[#f4f4f2]"
@@ -18,7 +18,7 @@ const Navbar = () => {
           Proximity AI
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {navItems.map(({ key, label, path }) => (
             <Link
               key={key}
@@ -32,7 +32,7 @@ const Navbar = () => {
 
         <Link
           href="/login"
-          className="rounded-full bg-[#c4ff45] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#d4ff72]"
+          className="rounded-full bg-[#c4ff45] px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-[#d4ff72]"
         >
           Get started
         </Link>

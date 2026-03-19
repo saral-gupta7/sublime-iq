@@ -13,13 +13,13 @@ const stats = [
 
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden bg-[#070707] px-4 pb-18 pt-14 sm:px-6 sm:pb-24 sm:pt-20">
+    <section className="relative overflow-hidden bg-[#070707] px-4 pb-24 pt-18 sm:px-6 sm:pb-28 sm:pt-24">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-[-160px] top-[-220px] h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,_rgba(71,143,235,0.28),_transparent_70%)]" />
         <div className="absolute bottom-[-220px] right-[-120px] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle,_rgba(196,255,69,0.22),_transparent_70%)]" />
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:items-center">
+      <div className="relative mx-auto grid w-full max-w-7xl gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:px-2">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -36,13 +36,13 @@ const HeroSection = () => {
             <span className="block">ready to learn instantly.</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/68 sm:text-lg">
+          <p className="mt-7 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">
             Enter a topic. Proximity AI generates a 5-chapter course outline,
             rich lesson content, and matching YouTube resources in one clean
             workflow.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-10 flex flex-wrap gap-4">
             <Link
               href="/create"
               className="inline-flex items-center gap-2 rounded-full bg-[#c4ff45] px-6 py-3 text-sm font-semibold text-black transition hover:translate-y-[-1px] hover:bg-[#d4ff72]"
@@ -59,7 +59,7 @@ const HeroSection = () => {
             </Link>
           </div>
 
-          <div className="mt-8 grid max-w-2xl gap-4 sm:grid-cols-3">
+          <div className="mt-10 grid max-w-2xl gap-6 sm:grid-cols-3">
             {stats.map((item) => (
               <div key={item.label}>
                 <p className="text-2xl font-semibold tracking-tight text-[#f4f4f2]">
@@ -75,7 +75,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="rounded-[2rem] border border-white/12 bg-[#101010] p-6 shadow-[0_38px_90px_-52px_rgba(0,0,0,0.75)] sm:p-7"
+          className="rounded-[2rem] border border-white/12 bg-[#101010] p-7 shadow-[0_38px_90px_-52px_rgba(0,0,0,0.75)] sm:p-8"
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
             <div>
@@ -91,7 +91,7 @@ const HeroSection = () => {
             </span>
           </div>
 
-          <div className="space-y-4 pt-5">
+          <div className="space-y-4 pt-6">
             {[
               "Chapter map generated",
               "Lesson content streaming",

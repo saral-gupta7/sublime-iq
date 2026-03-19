@@ -1,97 +1,55 @@
-\*# 🧠 Proximity AI - AI-Powered Course Generator
+# Proximity AI
 
-> **"Learning has never been this personalized. Enter any topic, get a complete microcourse in seconds."**
+Proximity AI is a course generation app that turns a topic into a structured microcourse. A user signs in with Google, enters a topic, gets a 5-chapter outline, and can generate chapter lessons with matching YouTube references.
 
-Transform your curiosity into structured knowledge with Sublime IQ - the revolutionary AI microcourse generator that creates personalized learning experiences tailored to any topic you want to master.
+## What It Does
 
-## ✨ What is Sublime IQ?
+- Creates a 5-chapter course outline from a topic using Gemini.
+- Generates chapter lessons as Markdown content with streaming responses.
+- Adds relevant YouTube videos to support each chapter.
+- Stores user courses and chapters in PostgreSQL with authenticated access.
 
-Sublime IQ is an intelligent learning platform that harnesses the power of AI to generate comprehensive microcourses on virtually any subject. Whether you're diving into quantum physics, learning about sourdough baking, or exploring machine learning algorithms, Sublime IQ creates a structured 5-6 part learning journey complete with:
+## Tech Stack
 
-- 📚 **Detailed lesson content** in markdown format
-- 🎥 **Curated YouTube video recommendations** for each lesson
-- 📝 **Clear lesson summaries** and learning objectives
-- 🎯 **Progressive learning structure** that builds knowledge step-by-step
+- Next.js 16
+- React 19
+- TypeScript
+- NextAuth v5 with Google OAuth
+- Drizzle ORM + PostgreSQL
+- Upstash Redis
+- Gemini API
+- Tailwind CSS
 
-### How It Works
+## Running Locally
 
-1. **Enter Your Topic**: Simply type in what you want to learn
-2. **AI Generation**: Our Gemini AI-powered engine creates a structured curriculum
-3. **Enhanced Learning**: Each lesson includes both written content and relevant YouTube videos
-4. **Interactive Experience**: Navigate through lessons with an intuitive sidebar interface
+1. Install dependencies:
 
-## 🚀 Features
+```bash
+pnpm install
+```
 
-- **Instant Course Generation**: Get a complete microcourse in seconds
-- **AI-Curated Content**: Leverages Google Gemini for high-quality, educational content
-- **Video Integration**: Automatically finds relevant YouTube videos using YouTube Data API
-- **Responsive Design**: Beautiful, modern UI built with Next.js and Tailwind CSS
-- **Progressive Learning**: Structured lessons that build upon each other
-- **Academic Focus**: Prioritizes quality educational content over entertainment
+2. Add these environment variables:
 
-## 🛠️ Tech Stack
+```env
+DATABASE_URL=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_GENERATIVE_AI_API_KEY=
+YOUTUBE_API_KEY=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+```
 
-- **Frontend**: Next.js 15, React 19, TypeScript
-- **Styling**: Tailwind CSS
-- **AI Integration**: Google Gemini API
-- **Video Content**: YouTube Data API v3
-- **Package Manager**: pnpm
-- **Development**: Turbopack for fast development
+3. Start the dev server:
 
-## ⚡ Quick Setup
+```bash
+pnpm dev
+```
 
-### Prerequisites
+4. Open `http://localhost:3000`.
 
-- Node.js (v18 or higher)
-- pnpm package manager
-- Google Gemini API Key
-- YouTube Data API Key
+## Notes
 
-### Installation
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/yourusername/sublime-iq.git
-   cd sublime-iq
-   ```
-
-2. **Install dependencies**
-
-   ```bash
-   pnpm install
-   ```
-
-3. **Environment Configuration**
-
-   Create a `.env.local` file in the root directory:
-
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
-   YOUTUBE_API_KEY=your_youtube_data_api_key_here
-   DATABASE_URL=your_database_connection_string_here
-   JWT_SECRET=your_jwt_secret_key_here
-   ```
-
-   **Getting API Keys:**
-   - **Gemini API Key**: Visit [Google AI Studio](https://makersuite.google.com/app/apikey) to create your API key
-   - **YouTube Data API Key**: Go to [Google Cloud Console](https://console.cloud.google.com/), enable YouTube Data API v3, and create credentials
-
-4. **Run the development server**
-
-   ```bash
-   pnpm dev
-   ```
-
-5. **Open your browser**
-   Navigate to `http://localhost:3000` and start generating microcourses!
-
-## 🎯 Usage
-
-1. Enter any topic you want to learn about in the input field
-2. Click "Generate Microcourse"
-3. Wait for the AI to create your personalized curriculum
-4. Navigate through lessons using the sidebar
-5. Watch recommended videos and read detailed content for each lesson
-
-**Built with ❤️ for learners everywhere. Start your learning journey today with Sublime IQ!**
+- Course creation is limited to 5 courses per user per day.
+- Course lists and course detail pages are cached in Redis.
+- Protected routes redirect unauthenticated users to `/login`.
