@@ -4,6 +4,7 @@ import { desc, eq } from "drizzle-orm";
 import { BookOpen, LayoutDashboard, Plus, Sparkles } from "lucide-react";
 
 import { SignOutButton } from "@/components/auth/SignOutButton";
+import DeleteCourseButton from "@/components/course/DeleteCourseButton";
 import { db } from "@/db";
 import { courses } from "@/db/schema";
 import { redis } from "@/lib/redis";
@@ -113,12 +114,11 @@ export default async function GalleryPage() {
             ) : (
               <div className="divide-y divide-white/8">
                 {userCourses.map((course) => (
-                  <Link
+                  <div
                     key={course.id}
-                    href={`/courses/${course.id}`}
-                    className="group grid gap-4 px-5 py-4 transition hover:bg-white/[0.035] sm:grid-cols-[minmax(0,1.7fr)_auto_auto] sm:items-center sm:px-6"
+                    className="grid gap-4 px-5 py-4 transition hover:bg-white/[0.035] sm:grid-cols-[minmax(0,1.7fr)_auto_auto_auto] sm:items-center sm:px-6"
                   >
-                    <div className="min-w-0">
+                    <Link href={`/courses/${course.id}`} className="group min-w-0">
                       <div className="flex items-start gap-3">
                         <span className="app-icon-badge-soft mt-0.5 h-10 w-10 shrink-0 rounded-xl">
                           <BookOpen className="h-5 w-5" />
@@ -134,7 +134,7 @@ export default async function GalleryPage() {
                           )}
                         </div>
                       </div>
-                    </div>
+                    </Link>
 
                     <div className="flex flex-col gap-5">
                       <div className="app-copy-muted text-xs sm:text-right sm:text-sm">
@@ -152,7 +152,14 @@ export default async function GalleryPage() {
                         </span>
                       </div>
                     </div>
-                  </Link>
+
+                    <div className="sm:justify-self-end">
+                      <DeleteCourseButton
+                        courseId={course.id}
+                        topic={course.topic}
+                      />
+                    </div>
+                  </div>
                 ))}
               </div>
             )}

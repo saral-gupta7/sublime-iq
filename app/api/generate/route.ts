@@ -92,7 +92,8 @@ export async function POST(req: Request) {
 
         Write a comprehensive but concise lesson in Markdown.
         Requirements:
-        - Use clear section headings.
+        - Use clear section headings, but do not repeat the chapter title as the first heading.
+        - Do not invent a different chapter name inside the lesson body.
         - Explain the concept in a way that matches the learner profile.
         - Include one practical exercise.
         - If learning mode is "project", tie the lesson to a practical milestone.

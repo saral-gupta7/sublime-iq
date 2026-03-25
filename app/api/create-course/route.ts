@@ -15,6 +15,34 @@ import { redis } from "@/lib/redis";
 import { requireSession } from "@/lib/session";
 import { validateTopic } from "@/lib/validator";
 
+const fallbackChapterThemes = [
+  "Foundations",
+  "Core Ideas",
+  "Systems and Structure",
+  "Applications",
+  "Advanced Perspectives",
+];
+
+const toChapterTitle = (index: number, label: string) =>
+  `Chapter ${index + 1}: ${label.trim()}`;
+
+const defaultChapterForIndex = (
+  index: number,
+  refinedTopic: string,
+  learningMode: string
+): CurriculumChapter => ({
+  title: toChapterTitle(index, `${refinedTopic} ${fallbackChapterThemes[index]}`),
+  summary: `Core concepts and practice for ${refinedTopic}.`,
+  outcomes: [
+    `Understand the main idea behind ${refinedTopic}`,
+    `Apply ${refinedTopic} in a practical context`,
+  ],
+  projectMilestone:
+    learningMode === "project"
+      ? `Extend your project with chapter ${index + 1} work`
+      : undefined,
+});
+
 const normalizeBlueprint = (
   blueprint: {
     finalProject?: string;
@@ -23,29 +51,54 @@ const normalizeBlueprint = (
   refinedTopic: string,
   learningMode: string
 ) => {
-  const chapters = [...blueprint.chapters];
+  const chapters: CurriculumChapter[] = blueprint.chapters.map((chapter, index) => {
+    const fallback = defaultChapterForIndex(index, refinedTopic, learningMode);
+    const rawTitle = chapter.title?.trim() || fallback.title;
+    const withoutPrefix = rawTitle.replace(/^chapter\s*\d+\s*:\s*/i, "").trim();
+    const safeTitle = withoutPrefix || fallback.title.replace(/^Chapter\s*\d+\s*:\s*/i, "");
 
-  while (chapters.length < 5) {
-    const index = chapters.length + 1;
-    chapters.push({
-      title: `Chapter ${index}: ${refinedTopic}`,
-      summary: `Core concepts and practice for ${refinedTopic}.`,
-      outcomes: [
-        `Understand the main idea behind ${refinedTopic}`,
-        `Apply ${refinedTopic} in a practical context`,
-      ],
-      projectMilestone:
-        learningMode === "project"
-          ? `Extend your project with chapter ${index} work`
-          : undefined,
-    });
+    return {
+      ...chapter,
+      title: toChapterTitle(index, safeTitle),
+      summary: chapter.summary?.trim() || fallback.summary,
+      outcomes:
+        chapter.outcomes.filter((outcome) => outcome.trim().length > 0).slice(0, 4)
+          .length >= 2
+          ? chapter.outcomes
+              .map((outcome) => outcome.trim())
+              .filter(Boolean)
+              .slice(0, 4)
+          : fallback.outcomes,
+      projectMilestone: chapter.projectMilestone?.trim() || fallback.projectMilestone,
+    };
+  });
+
+  const seenTitles = new Set<string>();
+  const dedupedChapters: CurriculumChapter[] = chapters.map((chapter, index) => {
+    const baseTitle = chapter.title.replace(/^Chapter\s*\d+\s*:\s*/i, "").trim();
+    const uniqueTitle = seenTitles.has(baseTitle.toLowerCase())
+      ? toChapterTitle(index, `${baseTitle} ${fallbackChapterThemes[index]}`)
+      : toChapterTitle(index, baseTitle);
+
+    seenTitles.add(baseTitle.toLowerCase());
+
+    return {
+      ...chapter,
+      title: uniqueTitle,
+    };
+  });
+
+  while (dedupedChapters.length < 5) {
+    dedupedChapters.push(
+      defaultChapterForIndex(dedupedChapters.length, refinedTopic, learningMode)
+    );
   }
 
   return {
     finalProject:
       blueprint.finalProject ??
       `Complete a practical outcome that demonstrates applied understanding of ${refinedTopic}.`,
-    chapters: chapters.slice(0, 5),
+    chapters: dedupedChapters.slice(0, 5),
   };
 };
 
@@ -118,7 +171,8 @@ export async function POST(request: NextRequest) {
         - Each chapter must include a concise summary and 2-4 learning outcomes.
         - If learning mode is "project", each chapter should move toward a practical deliverable.
         - Add a finalProject string describing the capstone outcome for the learner.
-        - Keep chapter titles concrete and progression-based.
+        - Keep chapter titles concrete, progression-based, and distinct from one another.
+        - Avoid repeating the topic name as the full title for every chapter.
         `
       );
 
@@ -128,7 +182,7 @@ export async function POST(request: NextRequest) {
       blueprint = normalizeBlueprint(
         {
           chapters: Array.from({ length: 5 }, (_, index) => ({
-            title: `Chapter ${index + 1}: ${refinedTopic || topic}`,
+            title: `${refinedTopic || topic} ${fallbackChapterThemes[index]}`,
             summary: `A focused lesson on ${refinedTopic || topic} tailored to the learner goal.`,
             outcomes: [
               `Understand an essential concept in ${refinedTopic || topic}`,

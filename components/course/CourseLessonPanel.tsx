@@ -23,6 +23,13 @@ interface Props {
   onLoadMore: () => void;
 }
 
+const stripLeadingMarkdownHeading = (content: string) =>
+  content
+    .trimStart()
+    .replace(/^# .+\n+/m, "")
+    .replace(/^## .+\n+/m, "")
+    .trimStart();
+
 const markdownComponents = {
   code({
     inline,
@@ -86,6 +93,8 @@ export default function CourseLessonPanel({
   onGenerate,
   onLoadMore,
 }: Props) {
+  const normalizedContent = stripLeadingMarkdownHeading(displayedContent);
+
   return (
     <main className="min-w-0 xl:col-start-2 xl:row-start-1">
       <section className="app-panel-soft overflow-hidden">
@@ -163,7 +172,7 @@ export default function CourseLessonPanel({
               )}
 
               <ReactMarkdown components={markdownComponents}>
-                {displayedContent}
+                {normalizedContent}
               </ReactMarkdown>
             </div>
           )}
