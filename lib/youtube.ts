@@ -17,6 +17,6 @@ export async function searchYoutube(searchQuery: string) {
     return data.items[0].id.videoId;
   } catch (error) {
     console.error("YOUTUBE SEARCH ERROR:", error);
-    return null; // Fail gracefully (don't crash the app)
+    return null;
   }
 }

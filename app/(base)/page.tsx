@@ -1,9 +1,9 @@
 import React from "react";
 
-import CTASection from "@/components/CTASection";
-import HeroSection from "@/components/Hero";
-import HowItWorks from "@/components/HowItWorks";
-import WhyChooseUs from "@/components/WhyChooseUs";
+import CTASection from "@/components/marketing/CTASection";
+import HeroSection from "@/components/marketing/Hero";
+import HowItWorks from "@/components/marketing/HowItWorks";
+import WhyChooseUs from "@/components/marketing/WhyChooseUs";
 
 const Home = async () => {
   return (

@@ -19,7 +19,7 @@ export async function GET() {
 
     return NextResponse.json(
       {
-        message: "Fetched all coureses!",
+        message: "Fetched all courses!",
         userCourses: userCourses,
         courseCount: count,
       },

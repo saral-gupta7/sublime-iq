@@ -1,3 +1,2 @@
-import { create } from "zustand";
-
-export const store = create(() => ({}));
+export { useCoursePlayerStore } from "@/store/course-player-store";
+export { useCreateCourseStore } from "@/store/create-course-store";

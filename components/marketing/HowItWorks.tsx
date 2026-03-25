@@ -32,7 +32,7 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section className="bg-[#070707] px-4 py-20 sm:px-6">
+    <section className="px-4 py-20 sm:px-6">
       <div className="mx-auto w-full max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -41,10 +41,10 @@ const HowItWorks = () => {
           transition={{ duration: 0.45 }}
           className="mb-12 max-w-3xl"
         >
-          <p className="text-xs font-semibold tracking-[0.13em] text-white/50 uppercase">
+          <p className="app-eyebrow tracking-[0.13em]">
             Core workflow
           </p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#f4f4f2] sm:text-4xl">
+          <h2 className="app-heading-lg mt-3">
             Built around the exact way Proximity AI creates courses
           </h2>
         </motion.div>
@@ -57,18 +57,18 @@ const HowItWorks = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="rounded-3xl border border-white/12 bg-[#101010] p-6"
+              className="app-panel-soft p-6"
             >
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#c4ff45] text-black">
+              <div className="app-icon-badge">
                 <step.icon className="h-5 w-5" />
               </div>
-              <p className="mt-5 text-xs font-semibold tracking-[0.11em] text-white/45 uppercase">
+              <p className="app-eyebrow mt-5 tracking-[0.11em]">
                 Step {idx + 1}
               </p>
-              <h3 className="mt-1 text-xl font-semibold tracking-tight text-[#f4f4f2]">
+              <h3 className="mt-1 text-xl font-semibold tracking-tight text-foreground">
                 {step.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/62">
+              <p className="app-copy mt-3 text-sm leading-relaxed">
                 {step.description}
               </p>
             </motion.article>

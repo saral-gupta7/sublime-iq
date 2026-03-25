@@ -1,18 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { eq } from "drizzle-orm";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Sparkles } from "lucide-react";
 
-import CourseView from "@/components/CourseView";
-import { db } from "@/db";
-import { chapters, courses } from "@/db/schema";
-import { redis } from "@/lib/redis";
+import CourseView from "@/components/course/CourseView";
+import { parseCourseRecord } from "@/lib/course-data";
+import { getCourseWithChapters } from "@/lib/course-server";
 import { requireSession } from "@/lib/session";
-
-type CourseWithChapters = typeof courses.$inferSelect & {
-  chapters: Array<typeof chapters.$inferSelect>;
-};
 
 interface Props {
   params: Promise<{
@@ -24,75 +18,54 @@ export default async function CoursePage({ params }: Props) {
   const session = await requireSession();
 
   const { courseId } = await params;
-
-  const cacheKey = `course:${courseId}`;
-
-  let course = (await redis.get<CourseWithChapters>(cacheKey)) ?? null;
-
-  if (course && course.chapters?.some((c) => !c.content)) {
-    const freshCourse = await db.query.courses.findFirst({
-      where: eq(courses.id, courseId),
-      with: {
-        chapters: {
-          orderBy: (chapters, { asc }) => [asc(chapters.order)],
-        },
-      },
-    });
-
-    if (freshCourse) {
-      course = freshCourse;
-      await redis.set(cacheKey, course, { ex: 60 * 60 });
-    }
-  }
-
-  if (!course) {
-    course =
-      (await db.query.courses.findFirst({
-        where: eq(courses.id, courseId),
-        with: {
-          chapters: {
-            orderBy: (chapters, { asc }) => [asc(chapters.order)],
-          },
-        },
-      })) ?? null;
-
-    if (course) {
-      await redis.set(cacheKey, course, { ex: 60 * 60 });
-    }
-  }
+  const course = await getCourseWithChapters(courseId);
 
   if (!course) return redirect("/");
   if (course.userId !== session.user.id) return redirect("/");
 
-  return (
-    <div className="flex min-h-screen flex-col bg-[#070707]">
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#0c0c0c]/95 px-5 py-4 backdrop-blur sm:px-6">
-        <div className="flex items-center gap-3 sm:gap-4">
-          <Link
-            href="/courses"
-            className="flex items-center text-sm text-white/60 transition hover:text-white"
-          >
-            <ChevronLeft className="mr-1 h-4 w-4" />
-            Back
-          </Link>
-          <h1 className="text-lg font-semibold tracking-tight text-[#f4f4f2] sm:text-xl">
-            <span className="mr-2 font-normal text-white/45">Course:</span>
-            {course.topic}
-          </h1>
-        </div>
-        <div className="hidden text-sm text-white/60 sm:block">
-          <span className="mr-2 rounded-full border border-white/15 bg-white/5 px-2 py-1 text-xs font-medium">
-            {course.language}
-          </span>
-          <span className="rounded-full bg-[#c4ff45] px-2 py-1 text-xs font-medium text-black">
-            {course.level}
-          </span>
-        </div>
-      </header>
+  const courseView = parseCourseRecord(course);
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-10 sm:px-6">
-        <CourseView course={course} />
-      </main>
+  return (
+    <div className="page-shell-compact">
+      <div className="page-container-narrow">
+        <section className="app-panel">
+          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+              <Link
+                href="/courses"
+                className="app-copy flex items-center text-sm transition hover:text-foreground"
+              >
+                <ChevronLeft className="mr-1 h-4 w-4" />
+                Back
+              </Link>
+              <div className="min-w-0">
+                <div className="app-eyebrow flex items-center gap-2">
+                  <Sparkles className="h-3.5 w-3.5 text-[rgb(var(--app-accent))]" />
+                  Course workspace
+                </div>
+                <h1 className="mt-1 truncate text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                  {course.topic}
+                </h1>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 text-sm">
+              <span className="app-chip px-2.5 py-1 font-medium">
+                {courseView.language}
+              </span>
+              <span className="app-chip px-2.5 py-1 font-medium">
+                {courseView.profile.learningMode}
+              </span>
+              <span className="app-chip-accent px-2.5 py-1 font-medium">
+                {courseView.profile.experienceLevel}
+              </span>
+            </div>
+          </header>
+
+          <main className="px-4 py-4 sm:px-5 sm:py-5">
+            <CourseView course={courseView} />
+          </main>
+        </section>
+      </div>
     </div>
   );
 }

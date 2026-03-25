@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 import { desc, eq } from "drizzle-orm";
-import { BookOpen, LayoutDashboard } from "lucide-react";
+import { BookOpen, LayoutDashboard, Plus, Sparkles } from "lucide-react";
 
-import { SignOutButton } from "@/components/sign-out";
+import { SignOutButton } from "@/components/auth/SignOutButton";
 import { db } from "@/db";
 import { courses } from "@/db/schema";
 import { redis } from "@/lib/redis";
@@ -31,73 +31,134 @@ export default async function GalleryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070707] px-4 py-10 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#f4f4f2] sm:text-3xl">
-            <LayoutDashboard className="h-7 w-7 text-[#c4ff45]" />
-            My Courses
-          </h1>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/create"
-              className="rounded-full bg-[#c4ff45] px-5 py-2 text-sm font-semibold text-black transition hover:bg-[#d4ff72]"
-            >
-              + Create New
-            </Link>
-            <SignOutButton />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {userCourses.map((course) => (
-            <Link
-              key={course.id}
-              href={`/courses/${course.id}`}
-              className="group block"
-            >
-              <div className="rounded-2xl border border-white/12 bg-[#101010] p-6 transition-all hover:border-[#c4ff45]/55 hover:shadow-[0_26px_80px_-56px_rgba(196,255,69,0.5)]">
-                <div className="mb-4 flex items-start justify-between">
-                  <div className="rounded-lg bg-white/10 p-3 text-[#c4ff45] transition-colors group-hover:bg-[#c4ff45] group-hover:text-black">
-                    <BookOpen className="h-6 w-6" />
-                  </div>
-                  <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-white/70">
-                    {course.level}
-                  </span>
-                </div>
-
-                <h3 className="mb-2 line-clamp-2 text-base font-semibold text-[#f4f4f2] transition-colors group-hover:text-[#c4ff45] sm:text-lg">
-                  {course.topic}
-                </h3>
-
-                <div className="mt-4 flex items-center justify-between text-xs text-white/50 sm:text-sm">
-                  <span>{course.language}</span>
-                  <span>{new Date(course.createdAt!).toLocaleDateString()}</span>
-                </div>
+    <section className="page-shell-compact">
+      <section className="app-panel overflow-hidden">
+        <div className="grid min-h-[70vh] xl:grid-cols-[18rem_minmax(0,1fr)]">
+          <aside className="flex flex-col border-b border-white/10 px-5 py-5 xl:min-h-[70vh] xl:border-r xl:border-b-0">
+            <div className="flex items-center gap-3">
+              <span className="app-icon-badge-soft h-10 w-10 rounded-2xl">
+                <LayoutDashboard className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="app-eyebrow">Dashboard</p>
+                <h1 className="text-foreground text-lg font-semibold">
+                  My Courses
+                </h1>
               </div>
-            </Link>
-          ))}
+            </div>
 
-          {userCourses.length === 0 && (
-            <div className="col-span-full rounded-2xl border border-dashed border-white/20 bg-[#101010] py-20 text-center">
-              <BookOpen className="mx-auto mb-4 h-12 w-12 text-white/25" />
-              <h3 className="text-base font-medium text-[#f4f4f2] sm:text-lg">
-                No courses yet
-              </h3>
-              <p className="mb-6 text-white/50">
-                Create your first AI-generated course to get started.
-              </p>
+            <p className="app-copy mt-5 text-sm leading-7">
+              Open a course, continue a chapter, or create a new microcourse
+              from your next topic.
+            </p>
+
+            <div className="mt-6 space-y-3">
               <Link
                 href="/create"
-                className="font-semibold text-[#c4ff45] hover:underline"
+                className="app-button-primary flex w-full justify-center sm:hidden"
               >
-                Create Course &rarr;
+                <Plus className="h-4 w-4" />
+                Create new course
+              </Link>
+
+              <div className="flex items-center justify-between rounded-md border border-white/10 bg-white/5 px-4 py-3">
+                <div>
+                  <p className="app-copy-muted text-xs">Course count</p>
+                  <p className="text-foreground mt-1 text-xl font-semibold">
+                    {userCourses.length}
+                  </p>
+                </div>
+                <Sparkles className="h-5 w-5 text-[rgb(var(--app-accent))]" />
+              </div>
+            </div>
+
+            <div className="mt-8 xl:mt-auto">
+              <p className="app-eyebrow mb-3">Session</p>
+              <SignOutButton />
+            </div>
+          </aside>
+
+          <div className="min-w-0">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
+              <div>
+                <p className="app-eyebrow">Workspace</p>
+                <h2 className="text-foreground mt-1 text-lg font-semibold">
+                  All learning tracks
+                </h2>
+              </div>
+
+              <Link
+                href="/create"
+                className="app-button-primary hidden justify-center sm:flex"
+              >
+                <Plus className="h-4 w-4" />
+                Create new course
               </Link>
             </div>
-          )}
+
+            {userCourses.length === 0 ? (
+              <div className="flex min-h-[24rem] flex-col items-center justify-center px-6 text-center">
+                <BookOpen className="mb-4 h-12 w-12 text-white/25" />
+                <h3 className="text-foreground text-base font-medium sm:text-lg">
+                  No courses yet
+                </h3>
+                <p className="app-copy-muted mt-2 mb-6 max-w-md">
+                  Create your first AI-generated course to start building your
+                  learning dashboard.
+                </p>
+                <Link href="/create" className="app-button-primary">
+                  Create course
+                </Link>
+              </div>
+            ) : (
+              <div className="divide-y divide-white/8">
+                {userCourses.map((course) => (
+                  <Link
+                    key={course.id}
+                    href={`/courses/${course.id}`}
+                    className="group grid gap-4 px-5 py-4 transition hover:bg-white/[0.035] sm:grid-cols-[minmax(0,1.7fr)_auto_auto] sm:items-center sm:px-6"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-start gap-3">
+                        <span className="app-icon-badge-soft mt-0.5 h-10 w-10 shrink-0 rounded-xl">
+                          <BookOpen className="h-5 w-5" />
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="text-foreground truncate text-sm font-semibold transition group-hover:text-[rgb(var(--app-accent))] sm:text-base">
+                            {course.topic}
+                          </h3>
+                          {course.goal && (
+                            <p className="app-copy mt-1 line-clamp-2 text-sm leading-6 capitalize">
+                              {course.goal}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-5">
+                      <div className="app-copy-muted text-xs sm:text-right sm:text-sm">
+                        {new Date(course.createdAt!).toLocaleDateString()}
+                      </div>
+                      <div className="flex flex-wrap gap-2 capitalize sm:justify-end">
+                        <span className="app-chip px-2.5 py-1 font-medium">
+                          {course.learningMode ?? "standard"}
+                        </span>
+                        <span className="app-chip px-2.5 py-1 font-medium">
+                          {course.experienceLevel ?? course.level}
+                        </span>
+                        <span className="app-chip px-2.5 py-1 font-medium">
+                          {course.language}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 }

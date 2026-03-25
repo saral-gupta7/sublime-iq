@@ -1,6 +1,15 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { z } from "zod";
+
+import { parseStructuredContent } from "@/lib/gemini";
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GENERATIVE_AI_API_KEY!);
+
+const validationSchema = z.object({
+  valid: z.boolean(),
+  refined_topic: z.string().optional(),
+  language: z.string().optional(),
+});
 
 export interface ValidationResult {
   isValid: boolean;
@@ -33,10 +42,7 @@ export async function validateTopic(topic: string): Promise<ValidationResult> {
 
   try {
     const result = await model.generateContent(prompt);
-    const responseText = result.response.text();
-
-    const cleanJson = responseText.replace(/```json|```/g, "").trim();
-    const data = JSON.parse(cleanJson);
+    const data = parseStructuredContent(validationSchema, result.response.text());
     return {
       isValid: data.valid,
       refinedTopic: data.refined_topic,

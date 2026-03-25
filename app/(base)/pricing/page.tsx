@@ -56,56 +56,61 @@ const plans = [
 
 const Pricing = () => {
   return (
-    <main className="min-h-screen bg-[#070707] px-4 py-14 sm:px-6 sm:py-20">
-      <section className="mx-auto w-full max-w-7xl">
+    <main className="page-shell">
+      <section className="page-container space-y-12 sm:space-y-14">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="grid gap-8 lg:grid-cols-[1fr_1fr]"
+          className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-end"
         >
-          <h1 className="text-3xl font-semibold tracking-tight text-[#f4f4f2] sm:text-5xl">
+          <h1 className="app-heading-xl">
             Clear plans for course creation at any scale
           </h1>
-          <div className="max-w-xl text-base leading-relaxed text-white/64 sm:ml-auto sm:text-lg">
+          <div className="app-copy max-w-xl text-base leading-relaxed lg:ml-auto sm:text-lg">
             Pick a plan based on how often you generate microcourses. Upgrade
             when you need faster throughput and team-level support.
           </div>
         </motion.div>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
           {plans.map((plan, idx) => (
             <motion.article
               key={plan.name}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: idx * 0.06 }}
-              className={`rounded-[2rem] border p-7 sm:p-8 ${
+              className={`flex h-full flex-col rounded-[2rem] p-7 sm:p-8 ${
                 plan.highlight
-                  ? "border-[#c4ff45]/60 bg-[#111111] text-[#f4f4f2]"
-                  : "border-white/12 bg-[#101010] text-[#f4f4f2]"
+                  ? "app-panel-accent text-foreground"
+                  : "app-panel-soft text-foreground"
               }`}
             >
               {plan.highlight && (
-                <span className="inline-flex rounded-full border border-[#c4ff45]/50 px-3 py-1 text-xs font-semibold tracking-[0.1em] uppercase text-[#c4ff45]">
+                <span className="app-chip mb-4 w-fit border-[rgb(var(--app-accent)/0.5)] text-[rgb(var(--app-accent))]">
                   Most popular
                 </span>
               )}
 
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight">
+              <h2 className="text-3xl font-semibold tracking-tight">
                 {plan.name}
               </h2>
-              <p className="mt-2 text-sm text-white/66">{plan.description}</p>
+              <p className="app-copy mt-3 min-h-14 text-sm leading-7">
+                {plan.description}
+              </p>
 
               <div className="mt-7 border-y border-white/10 py-6">
                 <p className="text-3xl font-semibold tracking-tight">{plan.price}</p>
-                <p className="text-sm text-white/50">/ {plan.period}</p>
+                <p className="app-copy-muted text-sm">/ {plan.period}</p>
               </div>
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-6 flex-1 space-y-3">
                 {plan.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2 text-sm text-white/82">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#c4ff45]" />
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-sm leading-6 text-white/82"
+                  >
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[rgb(var(--app-accent))]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -115,8 +120,8 @@ const Pricing = () => {
                 href={plan.href}
                 className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${
                   plan.highlight
-                    ? "bg-[#c4ff45] text-black hover:bg-[#d4ff72]"
-                    : "border border-white/20 text-[#f4f4f2] hover:border-white/35"
+                    ? "app-button-primary"
+                    : "app-button-secondary"
                 }`}
               >
                 {plan.cta}

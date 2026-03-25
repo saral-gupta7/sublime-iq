@@ -54,43 +54,41 @@ const features = [
 
 const Features = () => {
   return (
-    <main className="min-h-screen bg-[#070707] px-4 py-14 sm:px-6 sm:py-20">
-      <section className="mx-auto w-full max-w-7xl">
+    <main className="pt-24 sm:pt-28">
+      <section className="page-container space-y-14 sm:space-y-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="max-w-4xl"
+          className="max-w-4xl space-y-6"
         >
-          <p className="text-xs font-semibold tracking-[0.13em] text-white/50 uppercase">
-            Feature breakdown
-          </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#f4f4f2] sm:text-5xl">
+          <p className="app-eyebrow tracking-[0.13em]">Feature breakdown</p>
+          <h1 className="app-heading-xl">
             What Proximity AI actually does under the hood
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
+          <p className="app-copy max-w-2xl text-base leading-relaxed sm:text-lg">
             These features map directly to the live product experience: topic to
             chapter generation, chapter to lesson content, lesson to curated
             media.
           </p>
         </motion.div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, idx) => (
             <motion.article
               key={feature.title}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className="rounded-3xl border border-white/12 bg-[#101010] p-6"
+              className="app-panel-soft flex h-full flex-col rounded-[1.75rem] p-6 sm:p-7"
             >
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#c4ff45] text-black">
+              <div className="app-icon-badge h-11 w-11 rounded-2xl">
                 <feature.icon className="h-5 w-5" />
               </div>
-              <h2 className="mt-4 text-xl font-semibold tracking-tight text-[#f4f4f2]">
+              <h2 className="text-foreground mt-5 text-xl font-semibold tracking-tight">
                 {feature.title}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/62">
+              <p className="app-copy mt-3 text-sm leading-7">
                 {feature.description}
               </p>
             </motion.article>
@@ -101,20 +99,22 @@ const Features = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.35 }}
-          className="mt-10 rounded-[2rem] border border-white/12 bg-black p-8 sm:p-10"
+          className="app-panel rounded-[2rem] p-8 sm:p-10"
         >
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.12em] text-white/50 uppercase">
-                Ready to generate
-              </p>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-[#f4f4f2]">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl space-y-3">
+              <p className="app-eyebrow tracking-[0.12em]">Ready to generate</p>
+              <h3 className="text-foreground mt-2 text-2xl font-semibold tracking-tight">
                 Build a course from your next topic prompt
               </h3>
+              <p className="app-copy text-sm leading-7 sm:text-base">
+                Open the creator, describe what you want to learn, and let the
+                platform generate the first course structure in minutes.
+              </p>
             </div>
             <Link
               href="/create"
-              className="inline-flex items-center gap-2 rounded-full bg-[#c4ff45] px-6 py-3 text-sm font-semibold text-black transition hover:bg-[#d4ff72]"
+              className="app-button-primary w-full justify-center px-6 py-3 sm:w-auto"
             >
               Open course creator
               <ArrowRight className="h-4 w-4" />

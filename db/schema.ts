@@ -79,6 +79,12 @@ export const courses = pgTable("courses", {
   topic: text("topic").notNull(),
   level: text("level").default("Beginner"),
   language: text("language").default("English"),
+  goal: text("goal"),
+  experienceLevel: text("experienceLevel").default("beginner"),
+  preferredStyle: text("preferredStyle").default("balanced"),
+  weeklyCommitment: text("weeklyCommitment").default("steady"),
+  learningMode: text("learningMode").default("standard"),
+  finalProject: text("finalProject"),
   isPublished: boolean("isPublished").default(false),
 
   createdAt: timestamp("createdAt").defaultNow(),
@@ -97,9 +103,16 @@ export const chapters = pgTable("chapters", {
 
   content: text("content"),
   summary: text("summary"),
+  outcomesJson: text("outcomesJson"),
 
   youtubeQuery: text("youtubeQuery"),
   videoId: text("videoId"),
+  citationsJson: text("citationsJson"),
+  quizJson: text("quizJson"),
+  remediation: text("remediation"),
+  masteryScore: integer("masteryScore"),
+  projectTask: text("projectTask"),
+  deliverable: text("deliverable"),
 
   status: text("status").default("pending"),
 });
