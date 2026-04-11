@@ -118,7 +118,10 @@ export default async function GalleryPage() {
                     key={course.id}
                     className="grid gap-4 px-5 py-4 transition hover:bg-white/[0.035] sm:grid-cols-[minmax(0,1.7fr)_auto_auto_auto] sm:items-center sm:px-6"
                   >
-                    <Link href={`/courses/${course.id}`} className="group min-w-0">
+                    <Link
+                      href={`/courses/${course.id}`}
+                      className="group min-w-0"
+                    >
                       <div className="flex items-start gap-3">
                         <span className="app-icon-badge-soft mt-0.5 h-10 w-10 shrink-0 rounded-xl">
                           <BookOpen className="h-5 w-5" />
