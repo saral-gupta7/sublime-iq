@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Proximity AI",
   description:
-    "An AI-powered platform that turns any topic into structured, bite-sized microcourses—instantly.",
+    "An AI-powered platform that turns any topic into structured, bite-sized courses instantly.",
 };
 
 export default function RootLayout({

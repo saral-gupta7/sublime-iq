@@ -1,16 +1,16 @@
 "use client";
 
 import type { ComponentPropsWithoutRef } from "react";
-import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
+import Link from "next/link";
+
 import { ArrowRight, FileText, Loader2, Play } from "lucide-react";
 
-import type { CourseChapterView } from "@/lib/course-data";
-
 import CourseVideoPlayer from "@/components/course/CourseVideoPlayer";
+import type { CourseChapterView } from "@/lib/course-data";
 
 interface Props {
   courseId: string;
@@ -53,7 +53,7 @@ const markdownComponents = {
 
     return (
       <div className="my-6 overflow-hidden rounded-2xl border border-white/10 bg-[rgb(var(--app-surface-soft))]">
-        <div className="border-b border-white/8 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-white/45">
+        <div className="border-b border-white/8 px-4 py-2 text-xs font-medium tracking-[0.16em] text-white/45 uppercase">
           {match[1]}
         </div>
         <SyntaxHighlighter
@@ -96,13 +96,12 @@ export default function CourseLessonPanel({
   const normalizedContent = stripLeadingMarkdownHeading(displayedContent);
 
   return (
-    <main className="min-w-0 xl:col-start-2 xl:row-start-1">
+    <main className="px-10 xl:col-start-2 xl:row-start-1">
       <section className="app-panel-soft overflow-hidden">
         <div className="border-b border-white/10 px-5 py-5 sm:px-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <p className="app-eyebrow">Active Chapter</p>
-              <h1 className="mt-2 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+              <h1 className="text-foreground mt-2 text-xl font-semibold tracking-tight sm:text-2xl">
                 {activeChapter.title}
               </h1>
               <p className="app-copy mt-3 max-w-3xl text-sm leading-7">
@@ -144,7 +143,7 @@ export default function CourseLessonPanel({
                 <FileText className="h-8 w-8" />
               </div>
               <div className="max-w-sm">
-                <h3 className="text-lg font-semibold text-foreground">
+                <h3 className="text-foreground text-lg font-semibold">
                   Generate this chapter
                 </h3>
                 <p className="app-copy mt-1 text-sm">

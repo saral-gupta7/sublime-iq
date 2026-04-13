@@ -39,21 +39,21 @@ const WhyChooseUs = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="app-panel-accent rounded-[2rem] p-8 text-[rgb(var(--app-accent-ink))] sm:p-10"
+          className="app-panel-accent rounded-4xl p-8 sm:p-10"
         >
-          <p className="text-xs font-semibold tracking-[0.13em] uppercase text-[rgb(var(--app-accent-ink)/0.7)]">
+          <p className="text-xs font-semibold tracking-[0.13em] uppercase">
             Why Proximity AI
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">
             Modern SaaS UX, purpose-built for course generation
           </h2>
-          <p className="mt-5 text-sm leading-relaxed text-[rgb(var(--app-accent-ink)/0.78)] sm:text-base">
+          <p className="mt-5 text-sm leading-relaxed sm:text-base">
             This is not a generic chatbot wrapper. It is a dedicated product for
             turning ideas into teachable, chaptered, media-backed content.
           </p>
-          <div className="mt-8 rounded-2xl border border-black/20 bg-black/5 p-5">
+          <div className="mt-8 rounded-2xl border border-white/20 bg-black/5 p-5">
             <p className="text-3xl font-semibold">5x faster</p>
-            <p className="mt-1 text-sm text-[rgb(var(--app-accent-ink)/0.7)]">
+            <p className="mt-1 text-sm">
               course drafting compared to manual lesson planning workflows.
             </p>
           </div>
@@ -72,7 +72,7 @@ const WhyChooseUs = () => {
               <div className="app-icon-badge-soft">
                 <point.icon className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 text-xl font-semibold tracking-tight text-foreground">
+              <h3 className="text-foreground mt-4 text-xl font-semibold tracking-tight">
                 {point.title}
               </h3>
               <p className="app-copy mt-3 text-sm leading-relaxed">

@@ -18,10 +18,9 @@ export default function CourseSidebar({
   onSelectChapter,
 }: Props) {
   return (
-    <aside className="self-start xl:sticky xl:top-28 xl:h-[calc(100vh-9rem)] xl:overflow-hidden">
-      <div className="app-panel-soft flex h-full min-h-0 flex-col overflow-hidden">
+    <aside className="top-3 xl:sticky xl:overflow-hidden">
+      <div className="app-panel-soft flex h-full flex-col overflow-hidden">
         <div className="border-b border-white/10 px-5 py-5">
-          <p className="app-eyebrow">Course Workspace</p>
           <h2 className="text-foreground mt-2 text-lg leading-tight font-semibold">
             {course.topic}
           </h2>
@@ -57,9 +56,6 @@ export default function CourseSidebar({
             <h2 className="text-foreground text-sm font-semibold sm:text-base">
               Course Modules
             </h2>
-            <p className="app-copy-muted mt-1 text-xs">
-              Select a chapter to open it in the main workspace.
-            </p>
           </div>
 
           <div className="min-h-0 flex-1 space-y-1.5 overflow-y-auto p-3">

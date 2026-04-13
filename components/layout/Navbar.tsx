@@ -6,36 +6,30 @@ import { navItems } from "@/constants/constant";
 
 const Navbar = () => {
   return (
-    <header className="app-header-bar sticky top-0 z-50">
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex min-w-0 items-center gap-3">
-          <span className="app-icon-badge-soft h-10 w-10 rounded-2xl transition-transform duration-200 group-hover:scale-[1.04]">
+    <header className="fixed top-5 left-1/2 z-50 mx-auto w-full -translate-x-1/2 px-5 lg:max-w-7xl">
+      <div className="flex items-center justify-between gap-3 rounded-full bg-black/50 px-3 py-2 shadow-sm shadow-neutral-700 backdrop-blur-lg">
+        <Link href="/" className="group flex items-center gap-3">
+          <span className="app-icon-badge-soft h-10 w-10 rounded-full transition-transform duration-200 group-hover:scale-[1.04]">
             <Sparkles className="h-5 w-5" />
           </span>
-          <div className="min-w-0">
-            <div className="text-foreground truncate text-[15px] font-semibold tracking-tight">
+          <div className="">
+            <div className="text-foreground truncate text-[15px] font-light tracking-tight">
               Proximity AI
-            </div>
-            <div className="app-copy-muted hidden text-xs tracking-[0.14em] uppercase sm:block">
-              AI Microcourse Engine
             </div>
           </div>
         </Link>
 
-        <nav className="app-nav-shell ml-auto hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-5 md:flex">
           {navItems.map(({ key, label, path }) => (
-            <Link key={key} href={path} className="app-nav-link">
+            <Link key={key} href={path} className="">
               {label}
             </Link>
           ))}
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          {/* <Link href="/courses" className="app-button-ghost px-4 py-2.5">
-            Dashboard
-          </Link> */}
           <Link href="/login" className="app-button-primary px-5 py-2.5">
-            Get started
+            Try Proximity
           </Link>
         </div>
 
@@ -59,9 +53,6 @@ const Navbar = () => {
             </div>
 
             <div className="mt-3 grid gap-2 border-t border-white/10 pt-3">
-              <Link href="/courses" className="app-button-ghost justify-center">
-                Dashboard
-              </Link>
               <Link href="/login" className="app-button-primary justify-center">
                 Get started
               </Link>

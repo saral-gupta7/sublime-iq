@@ -6,8 +6,8 @@ import { FooterItems, FooterSocials } from "@/constants/constant";
 
 const Footer = () => {
   return (
-    <footer className="border-t border-white/10 bg-[rgb(var(--app-bg-soft))]">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="border-t border-white/10">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-8 py-12 sm:px-6">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl space-y-5">
             <Link
@@ -40,7 +40,7 @@ const Footer = () => {
         <nav className="flex flex-wrap items-center gap-x-8 gap-y-4 border-b border-white/10 pb-8 text-base font-semibold text-white/90">
           <div className="space-y-4">
             <h3 className="text-sm font-semibold text-white">Resources</h3>
-            <ul className="space-y-2">
+            <ul className="flex flex-wrap gap-5 space-y-2">
               {FooterItems.map((item) => (
                 <li key={item.href}>
                   <Link

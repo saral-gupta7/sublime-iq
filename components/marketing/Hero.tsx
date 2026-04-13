@@ -13,10 +13,10 @@ const stats = [
 
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden px-4 pb-24 pt-18 sm:px-6 sm:pb-28 sm:pt-24">
+    <section className="relative overflow-hidden px-4 pt-18 pb-24 sm:px-6 sm:pt-24 sm:pb-28">
       <div className="pointer-events-none absolute inset-0">
-        <div className="app-orb-indigo absolute left-[-160px] top-[-220px] h-[480px] w-[480px] rounded-full" />
-        <div className="app-orb-cyan absolute bottom-[-220px] right-[-120px] h-[500px] w-[500px] rounded-full" />
+        <div className="app-orb-indigo absolute top-[-220px] left-[-160px] h-[480px] w-[480px] rounded-full" />
+        <div className="app-orb-cyan absolute right-[-120px] bottom-[-220px] h-[500px] w-[500px] rounded-full" />
       </div>
 
       <div className="relative mx-auto grid w-full max-w-7xl gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:px-2">
@@ -27,10 +27,10 @@ const HeroSection = () => {
         >
           <span className="app-chip inline-flex items-center gap-2 px-4 py-2 font-semibold tracking-[0.14em] uppercase">
             <Sparkles className="h-3.5 w-3.5" />
-            Proximity AI microcourse engine
+            Proximity AI
           </span>
 
-          <h1 className="mt-6 text-3xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-4xl lg:text-6xl">
+          <h1 className="text-foreground mt-6 text-3xl leading-[1.06] font-semibold tracking-tight sm:text-4xl lg:text-5xl">
             Turn any topic into
             <span className="block text-white/55">a complete microcourse,</span>
             <span className="block">ready to learn instantly.</span>
@@ -43,7 +43,10 @@ const HeroSection = () => {
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/create" className="app-button-primary px-6 py-3 hover:translate-y-[-1px]">
+            <Link
+              href="/create"
+              className="app-button-primary px-6 py-3 hover:translate-y-[-1px]"
+            >
               Create your first course
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -56,7 +59,7 @@ const HeroSection = () => {
           <div className="mt-10 grid max-w-2xl gap-6 sm:grid-cols-3">
             {stats.map((item) => (
               <div key={item.label}>
-                <p className="text-2xl font-semibold tracking-tight text-foreground">
+                <p className="text-foreground text-2xl font-semibold tracking-tight">
                   {item.value}
                 </p>
                 <p className="app-copy-muted text-sm">{item.label}</p>
@@ -76,13 +79,11 @@ const HeroSection = () => {
               <p className="app-eyebrow tracking-[0.13em]">
                 Live builder session
               </p>
-              <h3 className="text-lg font-semibold text-foreground">
+              <h3 className="text-foreground text-lg font-semibold">
                 Topic: Product analytics onboarding
               </h3>
             </div>
-            <span className="app-chip-accent">
-              Drafting
-            </span>
+            <span className="app-chip-accent">Drafting</span>
           </div>
 
           <div className="space-y-4 pt-6">
@@ -91,10 +92,7 @@ const HeroSection = () => {
               "Lesson content streaming",
               "Video suggestions attached",
             ].map((step, idx) => (
-              <div
-                key={step}
-                className="app-panel-inset px-4 py-3"
-              >
+              <div key={step} className="app-panel-inset px-4 py-3">
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-medium text-white/82">{step}</p>
                   <span className="text-xs text-white/45">0{idx + 1}</span>
@@ -110,7 +108,7 @@ const HeroSection = () => {
             ))}
           </div>
 
-          <div className="app-panel-inset mt-5 flex items-center gap-2 p-4 text-foreground">
+          <div className="app-panel-inset text-foreground mt-5 flex items-center gap-2 p-4">
             <Command className="h-4 w-4 text-[rgb(var(--app-accent))]" />
             <p className="text-sm">Course ready to open in dashboard view</p>
           </div>

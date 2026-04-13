@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { desc, eq } from "drizzle-orm";
-import { BookOpen, LayoutDashboard, Plus, Sparkles } from "lucide-react";
+import { BookOpen, LayoutDashboard, Plus } from "lucide-react";
 
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import DeleteCourseButton from "@/components/course/DeleteCourseButton";
@@ -32,65 +32,45 @@ export default async function GalleryPage() {
   }
 
   return (
-    <section className="page-shell-compact">
-      <section className="app-panel overflow-hidden">
-        <div className="grid min-h-[70vh] xl:grid-cols-[18rem_minmax(0,1fr)]">
-          <aside className="flex flex-col border-b border-white/10 px-5 py-5 xl:min-h-[70vh] xl:border-r xl:border-b-0">
+    <section className="min-h-screen">
+      <section className="overflow-hidden rounded-3xl">
+        <div className="grid xl:grid-cols-[18rem_minmax(0,1fr)]">
+          <aside className="flex min-h-screen flex-col border-b border-white/10 bg-[#0B0D0F] px-5 py-5">
             <div className="flex items-center gap-3">
-              <span className="app-icon-badge-soft h-10 w-10 rounded-2xl">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl">
                 <LayoutDashboard className="h-5 w-5" />
               </span>
               <div>
-                <p className="app-eyebrow">Dashboard</p>
                 <h1 className="text-foreground text-lg font-semibold">
                   My Courses
                 </h1>
               </div>
             </div>
 
-            <p className="app-copy mt-5 text-sm leading-7">
-              Open a course, continue a chapter, or create a new microcourse
-              from your next topic.
-            </p>
-
             <div className="mt-6 space-y-3">
               <Link
                 href="/create"
-                className="app-button-primary flex w-full justify-center sm:hidden"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[rgb(var(--app-accent))] px-5 py-3 text-sm font-semibold text-[rgb(var(--app-accent-ink))] transition hover:bg-[rgb(var(--app-accent-strong))] sm:hidden"
               >
                 <Plus className="h-4 w-4" />
                 Create new course
               </Link>
-
-              <div className="flex items-center justify-between rounded-md border border-white/10 bg-white/5 px-4 py-3">
-                <div>
-                  <p className="app-copy-muted text-xs">Course count</p>
-                  <p className="text-foreground mt-1 text-xl font-semibold">
-                    {userCourses.length}
-                  </p>
-                </div>
-                <Sparkles className="h-5 w-5 text-[rgb(var(--app-accent))]" />
-              </div>
             </div>
 
             <div className="mt-8 xl:mt-auto">
-              <p className="app-eyebrow mb-3">Session</p>
               <SignOutButton />
             </div>
           </aside>
 
           <div className="min-w-0">
             <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
-              <div>
-                <p className="app-eyebrow">Workspace</p>
-                <h2 className="text-foreground mt-1 text-lg font-semibold">
-                  All learning tracks
-                </h2>
-              </div>
+              <h2 className="text-foreground text-xl font-semibold">
+                Dashboard
+              </h2>
 
               <Link
                 href="/create"
-                className="app-button-primary hidden justify-center sm:flex"
+                className="hidden items-center justify-center gap-2 rounded-md bg-[rgb(var(--app-accent))] px-5 py-3 text-sm font-semibold text-[rgb(var(--app-accent-ink))] transition hover:bg-[rgb(var(--app-accent-strong))] sm:flex"
               >
                 <Plus className="h-4 w-4" />
                 Create new course
@@ -103,11 +83,14 @@ export default async function GalleryPage() {
                 <h3 className="text-foreground text-base font-medium sm:text-lg">
                   No courses yet
                 </h3>
-                <p className="app-copy-muted mt-2 mb-6 max-w-md">
+                <p className="mt-2 mb-6 max-w-md text-[rgb(var(--app-text-muted)/0.95)]">
                   Create your first AI-generated course to start building your
                   learning dashboard.
                 </p>
-                <Link href="/create" className="app-button-primary">
+                <Link
+                  href="/create"
+                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[rgb(var(--app-accent))] px-5 py-3 text-sm font-semibold text-[rgb(var(--app-accent-ink))] transition hover:bg-[rgb(var(--app-accent-strong))]"
+                >
                   Create course
                 </Link>
               </div>
@@ -123,7 +106,14 @@ export default async function GalleryPage() {
                       className="group min-w-0"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="app-icon-badge-soft mt-0.5 h-10 w-10 shrink-0 rounded-xl">
+                        <span
+                          className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                          style={{
+                            background:
+                              "linear-gradient(135deg, rgb(var(--app-accent-soft) / 0.18), rgb(var(--app-orb-indigo) / 0.12))",
+                            color: "rgb(var(--app-accent))",
+                          }}
+                        >
                           <BookOpen className="h-5 w-5" />
                         </span>
                         <div className="min-w-0">
@@ -131,7 +121,7 @@ export default async function GalleryPage() {
                             {course.topic}
                           </h3>
                           {course.goal && (
-                            <p className="app-copy mt-1 line-clamp-2 text-sm leading-6 capitalize">
+                            <p className="mt-1 line-clamp-2 text-sm leading-6 text-[rgb(var(--app-text-soft)/0.92)] capitalize">
                               {course.goal}
                             </p>
                           )}
@@ -140,17 +130,17 @@ export default async function GalleryPage() {
                     </Link>
 
                     <div className="flex flex-col gap-5">
-                      <div className="app-copy-muted text-xs sm:text-right sm:text-sm">
+                      <div className="text-xs text-[rgb(var(--app-text-muted)/0.95)] sm:text-right sm:text-sm">
                         {new Date(course.createdAt!).toLocaleDateString()}
                       </div>
                       <div className="flex flex-wrap gap-2 capitalize sm:justify-end">
-                        <span className="app-chip px-2.5 py-1 font-medium">
+                        <span className="rounded-full border border-[rgb(var(--app-border)/0.16)] bg-white/6 px-2.5 py-1 text-xs font-medium text-[rgb(var(--app-text-soft)/0.92)]">
                           {course.learningMode ?? "standard"}
                         </span>
-                        <span className="app-chip px-2.5 py-1 font-medium">
+                        <span className="rounded-full border border-[rgb(var(--app-border)/0.16)] bg-white/6 px-2.5 py-1 text-xs font-medium text-[rgb(var(--app-text-soft)/0.92)]">
                           {course.experienceLevel ?? course.level}
                         </span>
-                        <span className="app-chip px-2.5 py-1 font-medium">
+                        <span className="rounded-full border border-[rgb(var(--app-border)/0.16)] bg-white/6 px-2.5 py-1 text-xs font-medium text-[rgb(var(--app-text-soft)/0.92)]">
                           {course.language}
                         </span>
                       </div>

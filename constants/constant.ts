@@ -1,9 +1,9 @@
 import { BookCheck, Compass, ServerCog } from "lucide-react";
-import { Github, Instagram, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin, Twitter } from "lucide-react";
 
 export const navItems = [
   { key: "about", label: "About", path: "/about" },
-  // { key: "features", label: "Features", path: "/features" },
+  { key: "features", label: "Features", path: "/features" },
   // { key: "pricing", label: "Pricing", path: "/pricing" },
 ];
 
@@ -39,13 +39,8 @@ export const pillars = [
 ];
 
 export const FooterSocials = [
-  { icon: Github, label: "GitHub", href: "https://github.com" },
-  { icon: Twitter, label: "X", href: "https://x.com" },
-  {
-    icon: Instagram,
-    label: "Instagram",
-    href: "https://instagram.com",
-  },
+  { icon: Github, label: "GitHub", href: "https://github.com/saral-gupta7" },
+  { icon: Twitter, label: "X", href: "https://x.com/srlgpt_a" },
   {
     icon: Linkedin,
     label: "LinkedIn",

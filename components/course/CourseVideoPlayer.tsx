@@ -9,7 +9,7 @@ const CourseVideoPlayer = memo(
     const videoSrc = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`;
 
     return (
-      <div className="relative w-full overflow-hidden rounded-2xl border border-white/12 bg-black shadow-lg">
+      <div className="relative w-full overflow-hidden rounded-xl border border-white/12 bg-black shadow-lg">
         <div className="relative w-full pt-[56.25%]">
           <iframe
             key={videoSrc}

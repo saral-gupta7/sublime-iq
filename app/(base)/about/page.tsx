@@ -9,13 +9,13 @@ import { pillars } from "@/constants/constant";
 
 const About = () => {
   return (
-    <main className="min-h-screen px-4 py-14 sm:px-6 sm:py-20">
+    <main className="min-h-screen px-4 py-30 sm:px-6">
       <section className="mx-auto w-full max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="grid gap-8 lg:grid-cols-[1.08fr_0.92fr]"
+          className="flex flex-col gap-8"
         >
           <div>
             <p className="app-eyebrow tracking-[0.13em]">About the product</p>
@@ -24,7 +24,7 @@ const About = () => {
             </h1>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-1">
+          <div className="mt-10 grid gap-5 md:grid-cols-1 lg:grid-cols-3">
             {pillars.map((pillar, idx) => (
               <motion.article
                 key={pillar.title}

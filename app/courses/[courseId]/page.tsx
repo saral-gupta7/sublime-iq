@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import { ChevronLeft, Sparkles } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 
 import CourseView from "@/components/course/CourseView";
 import { parseCourseRecord } from "@/lib/course-data";
@@ -26,24 +26,20 @@ export default async function CoursePage({ params }: Props) {
   const courseView = parseCourseRecord(course);
 
   return (
-    <div className="page-shell-compact">
-      <div className="page-container-narrow">
-        <section className="app-panel">
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-6">
-            <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+    <div className="min-h-screen">
+      <div className="">
+        <section className="">
+          <header className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+            <div className="flex items-center gap-3 sm:gap-4">
               <Link
                 href="/courses"
-                className="app-copy flex items-center text-sm transition hover:text-foreground"
+                className="hover:text-foreground flex items-center text-sm transition"
               >
                 <ChevronLeft className="mr-1 h-4 w-4" />
                 Back
               </Link>
               <div className="min-w-0">
-                <div className="app-eyebrow flex items-center gap-2">
-                  <Sparkles className="h-3.5 w-3.5 text-[rgb(var(--app-accent))]" />
-                  Course workspace
-                </div>
-                <h1 className="mt-1 truncate text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                <h1 className="text-foreground mt-1 truncate text-lg font-semibold tracking-tight sm:text-xl">
                   {course.topic}
                 </h1>
               </div>
